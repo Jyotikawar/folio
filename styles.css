@@ -1276,3 +1276,6 @@ a { color: inherit; text-decoration: none; }
 }
 .case:hover .seg-thumb__window { transform: translate(calc(var(--u) * 4), calc(var(--u) * -3)); }
 .case:hover .seg-thumb__note { rotate: -1deg; }
+
+/* Footer wordmark sits flush on the bottom edge: no space under the letters */
+.footer__big { align-items: flex-end; line-height: .74; }

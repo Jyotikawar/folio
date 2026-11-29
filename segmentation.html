@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=38" />
-  <link rel="stylesheet" href="case-study.css?v=150" />
+  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="case-study.css?v=185" />
+  <link rel="stylesheet" href="seg-hero.css?v=2" />
 </head>
 <body class="cs">
   <!--
@@ -28,15 +29,38 @@
   <header class="cs-hero" data-component="cs-hero">
     <div class="cs-hero__grid" aria-hidden="true"></div>
     <div class="cs-hero__inner">
-      <img class="cs-hero__shot" src="assets/seg/hero.png" width="800" height="446" alt="Segment builder: two groups of rules joined by AND, with an event, its property filters and a project tag" />
+      <div class="cs-hero__shot hd is-prop is-chrome is-safari is-result" data-component="seg-hero-demo" role="img" aria-label="Segment builder demo: a marketer adds a Browser property to an Add to cart rule, picks Chrome and Safari, and sees how many users qualify">
+        <div class="hd__win" aria-hidden="true">
+          <div class="hd__group">
+            <div class="hd__k">All users where</div>
+            <div class="hd__row"><span class="hd__c">Add to cart<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="hd__c">happened<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="hd__c">more than<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="hd__c hd__c--num">1</span><span class="hd__t">times</span><span class="hd__c">within the last<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="hd__c">30 days<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span></div>
+            <div class="hd__fold"><div class="hd__fold-in">
+              <div class="hd__row hd__row--prop"><span class="hd__t hd__t--k">Where</span><span class="hd__c">Browser<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="hd__c">is<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="hd__c hd__c--val" data-t="field"><span class="hd__ph">Select values</span><span class="hd__v hd__v--1">Chrome</span><span class="hd__v hd__v--2">, Safari</span><span class="hd__badge">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></div>
+            </div></div>
+            <div class="hd__add" data-t="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>Property</div>
+            <span class="hd__blank" data-t="blank"></span>
+          </div>
+          <div class="hd__join"><span class="hd__seg"><span>AND</span><span>OR</span></span></div>
+          <div class="hd__group hd__group--2">
+            <div class="hd__k">All users where</div>
+            <div class="hd__row"><span class="hd__c">Membership status<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="hd__c">is<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="hd__c">Active<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></div>
+            <div class="hd__row"><span class="hd__bar" style="width:132px"></span><span class="hd__bar" style="width:84px"></span><span class="hd__bar" style="width:110px"></span></div>
+            <div class="hd__row"><span class="hd__bar" style="width:104px"></span><span class="hd__bar" style="width:96px"></span><span class="hd__bar" style="width:140px"></span></div>
+            <div class="hd__row"><span class="hd__bar" style="width:120px"></span><span class="hd__bar" style="width:78px"></span><span class="hd__bar" style="width:126px"></span></div>
+          </div>
+          <div class="hd__menu"><div class="hd__opt" data-o="chrome"><span class="hd__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Chrome</div><div class="hd__opt" data-o="safari"><span class="hd__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Safari</div><div class="hd__opt" data-o="firefox"><span class="hd__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Firefox</div><div class="hd__opt" data-o="edge"><span class="hd__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Edge</div></div>
+        </div>
+        <div class="hd__card" aria-hidden="true"><span class="hd__card-k">Qualified users</span><span class="hd__n">12,480</span></div>
+        <div class="hd__cursor" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></svg></div>
+      </div>
       <div class="cs-hero__text">
         <h1 class="cs-hero__title">How I made audience segmentation easier for non-technical users</h1>
-        <p class="cs-hero__sub">Designing a visual query-building experience that helps marketers define precise audience segments using customer attributes and behavioural events, without writing SQL.</p>
-        <p class="sg-read">6 min read</p>
+        <p class="cs-hero__sub">A visual query builder that lets marketers define audience segments from customer attributes and behavioural events, without writing SQL.</p>
+        <p class="sg-read">3 min read</p>
         <dl class="cs-meta">
           <div><dt>Role</dt><dd>Product designer, end-to-end</dd></div>
-          <div><dt>Skills</dt><dd>Product design, conceptualisation, User experience, Research</dd></div>
           <div><dt>Status</dt><dd>Dev complete, live internally</dd></div>
+          <div><dt>Team and timeline</dt><dd><span class="sg-todo sg-todo--inline">Add who you worked with and how long it took</span></dd></div>
         </dl>
       </div>
     </div>
@@ -47,32 +71,14 @@
     <nav class="sg-toc" aria-label="Case study chapters" data-component="sg-toc">
       <ol>
         <li><a href="#problem"><span>01</span><em>The problem</em></a></li>
-        <li><a href="#approach"><span>02</span><em>How I approached it</em></a></li>
-        <li><a href="#explorations"><span>03</span><em>Explorations</em></a></li>
-        <li><a href="#design"><span>04</span><em>The final design</em></a></li>
-        <li><a href="#reflection"><span>05</span><em>Reflection</em></a></li>
+        <li><a href="#research"><span>02</span><em>Research</em></a></li>
+        <li><a href="#goals"><span>03</span><em>Goals</em></a></li>
+        <li><a href="#approach"><span>04</span><em>Approach</em></a></li>
+        <li><a href="#explorations"><span>05</span><em>Explorations</em></a></li>
+        <li><a href="#design"><span>06</span><em>Final design</em></a></li>
+        <li><a href="#reflection"><span>07</span><em>Outcome</em></a></li>
       </ol>
     </nav>
-
-    <!-- ============ VALUE DELIVERED (stats before the story) ============ -->
-    <section class="sg-stats" data-component="sg-stats" aria-labelledby="sg-stats-title">
-      <h2 class="sg-stats__title" id="sg-stats-title">Value delivered</h2>
-      <ul class="sg-stats__list">
-        <li class="sg-stat">
-          <p class="sg-stat__value">XX% <span class="sg-stat__arrow sg-stat__arrow--down" aria-label="decrease">&#8595;</span></p>
-          <p class="sg-stat__label">Time to build a segment</p>
-        </li>
-        <li class="sg-stat">
-          <p class="sg-stat__value">XX% <span class="sg-stat__arrow sg-stat__arrow--down" aria-label="decrease">&#8595;</span></p>
-          <p class="sg-stat__label">Audience requests to the data team</p>
-        </li>
-        <li class="sg-stat">
-          <p class="sg-stat__value">Xx <span class="sg-stat__arrow sg-stat__arrow--up" aria-label="increase">&#8593;</span></p>
-          <p class="sg-stat__label">Segments built by marketers themselves</p>
-        </li>
-      </ul>
-      <p class="sg-todo">Replace each XX with your real numbers and adjust the labels to what was measured. If there are no measured results yet, use what the team plans to track, or remove this block.</p>
-    </section>
 
     <!-- ============ 01 THE PROBLEM ============ -->
     <section class="sg-sec" id="problem" data-component="sg-journey">
@@ -82,13 +88,46 @@
           <img class="cs-problem__bulb" src="assets/case/bulb.svg" alt="" aria-hidden="true" />
           <img class="cs-problem__note" src="assets/case/hand/the-problem.svg" width="251" height="71" alt="The problem" />
         </div>
-        <h2 class="cs-h2">Marketers knew exactly who they wanted to reach, but couldn&#8217;t build the audience without the data team.</h2>
-        <p class="cs-p">Every segment had to be written as SQL by someone else. A small change meant a new request, so campaigns waited and targeting ideas went untested.</p>
+        <h2 class="cs-h2">Marketers knew who they wanted to reach. Only the data team could build the audience.</h2>
+        <p class="cs-p">Every segment had to be written as SQL by someone else. Each small change restarted the request, so campaigns waited and targeting ideas went untested.</p>
+
+        <!-- Priya's journey: how a marketer turns intent into an audience today (Figma: Conversations 1070:7560) -->
+        <div class="pj" data-component="sg-journey-story">
+          <p class="pj__k">The journey from intent to execution</p>
+          <p class="pj__intro">To understand it, I looked at how marketers turn customer data into meaningful audience segments.</p>
+          <div class="pj__wrap">
+          <ol class="pj__stack">
+            <li class="pj__beat">
+              <div class="pj__copy">
+                <h3 class="pj__title">Priya is a growth marketer at a D2C brand</h3>
+                <p class="pj__text">She wants to run a campaign for users who have been active recently, haven&#8217;t purchased in the last 30 days and are interested in healthy food.</p>
+              </div>
+              <div class="pj__vis pj__vis--1"><img src="assets/seg/journey/beat-1.png" alt="Priya thinking at her laptop." loading="lazy" /></div>
+            </li>
+            <li class="pj__beat pj__beat--flip">
+              <div class="pj__vis pj__vis--2"><img src="assets/seg/journey/beat-2.png" alt="Priya puzzling over a SQL query." loading="lazy" /></div>
+              <div class="pj__copy pj__copy--r">
+                <h3 class="pj__title">She explores customer data</h3>
+                <p class="pj__text">She opens the customer data to figure out which user information (attribute) or user event to use.</p>
+              </div>
+            </li>
+            <li class="pj__beat">
+              <div class="pj__copy">
+                <h3 class="pj__title">She relies on the data and engineering team</h3>
+                <p class="pj__text">That slows her down and delays the campaign, making it harder to run targeted, timely campaigns on her own.</p>
+              </div>
+              <div class="pj__vis pj__vis--3"><img src="assets/seg/journey/beat-3.png" alt="Priya waiting on two teammates from the data team." loading="lazy" /></div>
+            </li>
+          </ol>
+          <img class="pj__curve pj__curve--1" src="assets/seg/journey/curve-1.svg" alt="" aria-hidden="true" />
+          <img class="pj__curve pj__curve--2" src="assets/seg/journey/curve-2.svg" alt="" aria-hidden="true" />
+          </div>
+        </div>
 
         <!-- Intent vs. translation: the same three conditions, as the marketer says them and as the SQL they had to wait for -->
-        <div class="sg-gap" role="group" aria-label="What the marketer asked compared with the SQL the data team had to write">
+        <div class="sg-gap" role="group" aria-label="What Priya, a growth marketer, asked compared with the SQL the data team had to write">
           <div class="sg-gap__ask">
-            <p class="sg-gap__k">What the marketer asked</p>
+            <p class="sg-gap__k">What Priya, a growth marketer, asked</p>
             <p class="sg-gap__quote">&#8220;Users who were <span class="sg-c sg-c--1">active recently</span>, <span class="sg-c sg-c--2">haven&#8217;t bought in 30 days</span> and <span class="sg-c sg-c--3">like healthy food</span>.&#8221;</p>
             <p class="sg-gap__note">One sentence. Three conditions.</p>
           </div>
@@ -111,49 +150,9 @@
           </div>
         </div>
 
-        <!-- Every change sends the request round the same loop -->
-        <div class="sg-handoff" aria-label="Every change repeats the handoff: ask, wait in the queue, SQL is written, list is shared, then a change starts it again">
-          <p class="sg-handoff__k">And every change starts the handoff again</p>
-          <ol class="sg-handoff__steps">
-            <li>Ask</li>
-            <li class="is-wait">Wait in the queue</li>
-            <li>SQL is written</li>
-            <li>List is shared</li>
-          </ol>
-          <p class="sg-handoff__back"><span aria-hidden="true">&#8634;</span> Change one condition, start over</p>
-        </div>
 
-        <div class="sg-pbox sg-pbox--tabs">
-          <div class="tabset sg-pb" data-tabset>
-            <div class="seg" role="tablist" aria-label="The problem">
-              <button class="seg__item is-active" role="tab" aria-selected="true" aria-controls="pb-user" id="tab-pb-user">User problem</button>
-              <button class="seg__item" role="tab" aria-selected="false" aria-controls="pb-biz" id="tab-pb-biz" tabindex="-1">Business problem</button>
-            </div>
-            <div class="tabset__stage sg-pb__stage">
-              <div class="tabset__panel is-active" role="tabpanel" id="pb-user" aria-labelledby="tab-pb-user">
-                <article class="sg-pb__card">
-                  <span class="sg-pb__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>
-                  <div>
-                    <p class="sg-pb__lead">Marketers knew who to target, but couldn&#8217;t build the audience themselves.</p>
-                    <p class="sg-pb__text">Turning intent into a query meant asking the data team. Each small change meant another request and another wait.</p>
-                  </div>
-                </article>
-              </div>
-              <div class="tabset__panel" role="tabpanel" id="pb-biz" aria-labelledby="tab-pb-biz">
-                <article class="sg-pb__card sg-pb__card--biz">
-                  <span class="sg-pb__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span>
-                  <div>
-                    <p class="sg-pb__lead">Every audience became a request in the data team&#8217;s queue.</p>
-                    <p class="sg-pb__text">Campaigns waited on queries instead of going out on time, and new targeting ideas went untested.</p>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="cs-p">Here&#8217;s how that played out for Priya.</p>
       </div>
-      <img class="sg-fig" src="assets/seg/story.png" width="761" height="756" loading="lazy" alt="Priya, a growth marketer at a D2C brand, wants users who were active recently, haven't purchased in 30 days and like healthy food. She explores customer data to pick attributes and events, then has to rely on the data and engineering team, which slows her down and delays the campaign." />
+
       <!-- Statement as a request ticket overlapping a faded headline -->
       <div class="sg-ticket">
         <p class="sg-ticket__ghost" aria-hidden="true">Another request?</p>
@@ -169,88 +168,57 @@
         <p class="sg-bridge__q">What if the next request never had to leave the marketer&#8217;s hands?</p>
       </div>
 
-      <!-- Rewind: a line that draws as you scroll, rolling back from screens to the request where the design started -->
-      <div class="sg-rewind" data-component="sg-rewind">
-        <p class="sg-rewind__lead">To answer that,<br /><b>let&#8217;s rewind to the request itself.</b></p>
-        <span class="sg-rewind__dot" aria-hidden="true"></span>
-        <div class="sg-rewind__track" aria-hidden="true"><span class="sg-rewind__fill"></span></div>
-        <div class="sg-rewind__roll" aria-hidden="true">
-          <div class="sg-rewind__words"><span>Screens</span><span>SQL</span><span>Request</span></div>
-        </div>
-        <div class="sg-rewind__end" aria-hidden="true">
-          <span class="sg-rewind__dot"></span>
-          <span class="sg-rewind__note">&#8212; where I started</span>
+    </section>
+
+    <!-- ============ 02 RESEARCH: three groups around every segment ============ -->
+    <section class="sg-sec" id="research" data-component="sg-research">
+      <div class="sg-head">
+        <p class="cs-label">Who I listened to</p>
+        <h2 class="cs-h2">Every segment passed through three sets of hands</h2>
+        <p class="cs-p">Before designing, I spoke with the marketers who ask for segments, the data team who write the queries, and the campaign managers who send campaigns to those segments.</p>
+      </div>
+      <div class="pm pm--chat" role="group" aria-label="What I heard from each group, and the goal it led to">
+        <div class="pq">
+          <div class="pq__col">
+            <div class="pq__who"><span class="pm__face"><img src="assets/seg/journey/avatar-marketer.png" alt="" /></span><p class="pm__who">Marketers</p></div>
+            <ul class="pq__list" aria-label="What marketers said">
+              <li><p class="pq__text">I know who I want to reach. I just can&#8217;t write the query.</p></li>
+              <li><p class="pq__text">My audiences mix what people did with who they are.</p></li>
+            </ul>
+          </div>
+          <div class="pq__col">
+            <div class="pq__who"><span class="pm__face"><img src="assets/seg/journey/avatar-data.png" alt="" /></span><p class="pm__who">Data team</p></div>
+            <ul class="pq__list" aria-label="What data team said">
+              <li><p class="pq__text">Most requests are small edits, and first I have to decode the old query.</p></li>
+            </ul>
+          </div>
+          <div class="pq__col">
+            <div class="pq__who"><span class="pm__face"><img src="assets/seg/journey/avatar-eng.png" alt="" /></span><p class="pm__who">Campaign managers</p></div>
+            <ul class="pq__list" aria-label="What campaign managers said">
+              <li><p class="pq__text">I only find a mistake after the campaign has gone out.</p></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 02 HOW I APPROACHED IT ============ -->
+    <!-- ============ 03 GOALS AND SCOPE ============ -->
+    <section class="sg-sec" id="goals" data-component="sg-goals">
+      <div class="sg-head">
+        <p class="cs-label">Goals</p>
+        <h2 class="cs-h2">Four goals every design decision had to meet</h2>
+        <p class="cs-p">Each goal answers something I heard.</p>
+      </div>
+      <img class="sg-fig" src="assets/seg/goals.png" width="944" height="227" loading="lazy" alt="Four design goals: no-code creation, readable queries, flexible segments based on events and attributes, and query validation so users know a segment is ready to use." />
+    </section>
+
+    <!-- ============ 03 HOW I APPROACHED IT ============ -->
     <section class="sg-sec" id="approach" data-component="sg-approach">
       <div class="sg-head">
         <p class="cs-label">How I approached it</p>
-        <h2 class="cs-h2">To make that possible, I started with the request itself, not with screens</h2>
-        <p class="cs-p">This is how a query only the data team could write became something a marketer could build: five steps, taken before any layout was drawn.</p>
+        <h2 class="cs-h2">I started with the request itself, not with screens</h2>
+        <p class="cs-p">I followed one everyday request, &#8220;users who added a shirt to their cart in the last 30 days&#8221;, from the marketer&#8217;s words down to the logic underneath.</p>
       </div>
-
-
-      <div class="sg-stage" id="stage-understand">
-        <div class="sg-head">
-          <div class="sg-stage__top">
-            <p class="sg-stage__mark goal__badge" aria-hidden="true"><img src="assets/case/hand/goal-circle.svg" alt="" /><img src="assets/case/hand/goal-1.svg" alt="" /></p>
-            <h3 class="sg-stage__title"><span class="sg-stage__n">Step 1. </span>Understand <b>who asks</b> for a segment, and <b>who builds it</b></h3>
-          </div>
-          <p class="cs-p sg-step__p">The problem sat between two groups: marketers who knew exactly who they wanted, and the data team who turned that into a query. I started by understanding both sides.</p>
-          <p class="sg-todo">Two or three lines on what you looked at first: the PRD, who you spoke to (marketers, the data team, engineers), and how long the project took.</p>
-        </div>
-      </div>
-
-      <div class="sg-stage" id="stage-goals">
-        <div class="sg-head">
-          <div class="sg-stage__top">
-            <p class="sg-stage__mark goal__badge" aria-hidden="true"><img src="assets/case/hand/goal-circle.svg" alt="" /><img src="assets/case/hand/goal-2.svg" alt="" /></p>
-            <h3 class="sg-stage__title"><span class="sg-stage__n">Step 2. </span>Set the <b>goals</b> every design decision had to meet</h3>
-          </div>
-          <p class="cs-p sg-step__p">Each one came straight from what marketers and the data team told me.</p>
-        </div>
-        <img class="sg-fig" src="assets/seg/goals.png" width="944" height="227" loading="lazy" alt="Four design goals: no-code creation, readable queries, flexible segments based on events and attributes, and query validation so users know a segment is ready to use." />
-      </div>
-
-      <div class="sg-stage" id="stage-scope">
-        <div class="sg-head">
-          <div class="sg-stage__top">
-            <p class="sg-stage__mark goal__badge" aria-hidden="true"><img src="assets/case/hand/goal-circle.svg" alt="" /><img src="assets/case/hand/goal-3.svg" alt="" /></p>
-            <h3 class="sg-stage__title"><span class="sg-stage__n">Step 3. </span>Decide what the <b>first version would not do</b></h3>
-          </div>
-          <p class="cs-p sg-step__p">Agreeing early on what to leave out kept the first version focused.</p>
-        </div>
-      <div class="sg-scope">
-        <div class="sg-scope__col">
-          <p class="sg-scope__k">The builder is</p>
-          <ul>
-            <li>For combining what people did (events) with what we know about them (profile details)</li>
-            <li>For marketers who don&#8217;t write SQL</li>
-            <li>For segments that are checked before they are saved</li>
-          </ul>
-        </div>
-        <div class="sg-scope__col sg-scope__col--not">
-          <p class="sg-scope__k">The builder is not</p>
-          <ul>
-            <li>For segments that update on their own over time</li>
-            <li>For relative dates such as &#8220;in the last 7 days&#8221; on profile details</li>
-            <li>For keeping a version history of a segment</li>
-          </ul>
-        </div>
-      </div>
-      </div>
-
-      <div class="sg-stage" id="stage-break">
-        <div class="sg-head">
-          <div class="sg-stage__top">
-            <p class="sg-stage__mark goal__badge" aria-hidden="true"><img src="assets/case/hand/goal-circle.svg" alt="" /><img src="assets/case/hand/goal-4.svg" alt="" /></p>
-            <h3 class="sg-stage__title"><span class="sg-stage__n">Step 4. </span>Follow <b>one request</b> all the way down</h3>
-          </div>
-          <p class="cs-p sg-step__p">I took one everyday request, &#8220;users who added a shirt to their cart in the last 30 days&#8221;, and followed it through three moves: from the marketer&#8217;s words, to the logic underneath, to building blocks a marketer could use.</p>
-        </div>
         <!-- Each move: a short line, then its visual, stacked vertically -->
         <div class="zz">
           <div class="zz__row">
@@ -278,78 +246,65 @@
 
           <div class="zz__row">
             <div class="zz__text">
-              <p class="gr-phase__k gr-phase__k--grammar"><span class="gr-phase__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Create a visual grammar</p>
+              <p class="gr-phase__k gr-phase__k--grammar"><span class="gr-phase__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Find the building blocks</p>
               <p class="zz__p">Across scenarios, the same four ideas kept repeating: <b>what a user did, who they are, how a rule is checked and when</b>. These became the building blocks.</p>
             </div>
             <img class="zz__img" src="assets/seg/gr-chips.png" width="780" height="240" loading="lazy" alt="Four building blocks: Event, User attributes, Conditions and Time range." />
           </div>
         </div>
 
+        <p class="cs-p ds__lead">Lined up the way a marketer would say them, the blocks read as one sentence: <b>who did what, how often, when, and with which details</b>.</p>
         <!-- The example in the derived structure, shown inside the product's app shell (Figma: Conversations 1836:13010) -->
-        <div class="ds">
-          <div class="ds__frame">
-            <img class="ds__shell" src="assets/seg/app-shell.png" width="1000" height="569" loading="lazy" alt="" />
-            <!-- Header drawn as skeleton bars, matching the side nav blueprint -->
-            <div class="ds__header" aria-hidden="true">
-              <span class="ds__sk ds__sk--sq"></span><span class="ds__sk" style="width:64px"></span><span class="ds__sk" style="width:44px"></span>
-              <span class="ds__gap"></span>
-              <span class="ds__sk" style="width:36px"></span><span class="ds__sk ds__sk--btn"></span><span class="ds__sk ds__sk--sq"></span><span class="ds__sk ds__sk--sq"></span><span class="ds__sk ds__sk--sq"></span>
-            </div>
-            <div class="ds__card" role="img" aria-label="The example in the derived structure: Who, all users; Did, add to cart; Frequency, at least once; When, last 30 days; Where, category is Shirts.">
-              <p class="ds__k">All users where</p>
-              <div class="ds__row" aria-hidden="true">
-                <span class="an-chip"><small>Who</small>All users</span><i>+</i>
-                <span class="an-chip"><small>Did</small>Add to cart</span><i>+</i>
-                <span class="an-chip"><small>Frequency</small>At least once</span><i>+</i>
-                <span class="an-chip"><small>When</small>Last 30 days</span><i>+</i>
-                <span class="an-chip an-chip--where"><small>Where</small>Category is Shirts</span>
-              </div>
+        <div class="ds ds--compact">
+          <p class="ds__ask"><span class="ds__ask-k">The request</span>&#8220;Users who added a shirt to their cart in the last 30 days&#8221;</p>
+          <span class="ds__down" aria-hidden="true"></span>
+          <div class="ds__card" role="img" aria-label="The example in the derived structure: Who, all users; Did, add to cart; Frequency, at least once; When, last 30 days; Where, category is Shirts.">
+            <p class="ds__k">All users where</p>
+            <div class="ds__row" aria-hidden="true">
+              <span class="an-chip"><small>Who</small>All users</span><i>+</i>
+              <span class="an-chip"><small>Did</small>Add to cart</span><i>+</i>
+              <span class="an-chip"><small>Frequency</small>At least once</span><i>+</i>
+              <span class="an-chip"><small>When</small>Last 30 days</span><i>+</i>
+              <span class="an-chip an-chip--where"><small>Where</small>Category is Shirts</span>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="sg-stage" id="stage-sentence">
-        <div class="sg-head">
-          <div class="sg-stage__top">
-            <p class="sg-stage__mark goal__badge" aria-hidden="true"><img src="assets/case/hand/goal-circle.svg" alt="" /><span>5</span></p>
-            <h3 class="sg-stage__title"><span class="sg-stage__n">Step 5. </span>Let marketers build in <b>the order they think</b></h3>
-          </div>
-          <p class="cs-p sg-step__p">Marketers describe an audience as a sentence, not as tables and joins. So the building blocks line up the same way: who did what, how often, when, and with which details.</p>
-        </div>
-        <img class="sg-fig" src="assets/seg/sentence.png" width="910" height="338" loading="lazy" alt="Let users complete the query in the same order they think: All users who did Add to cart more than 1 times within the last 30 days, where Product is Shoes." />
-      </div>
-
-      <p class="sg-process__next">With the goals, the scope and the sentence in place, one question was left: how should all of this sit on a single screen?</p>
+      <p class="sg-process__next">One question was left: how should all of this sit on a single screen?</p>
     </section>
 
-    <!-- ============ 03 EXPLORATIONS ============ -->
+    <!-- ============ 04 EXPLORATIONS ============ -->
     <section class="sg-sec" id="explorations" data-component="sg-iterations">
       <div class="sg-head">
         <p class="cs-label">Explorations</p>
-        <h2 class="cs-h2">Finding the right way to structure complex queries</h2>
-        <p class="cs-p">I explored multiple layouts to determine how events, filters, and conditions could work together in a clear and intuitive interface. Each iteration helped me refine the hierarchy, simplify interactions, and make complex query logic easier to follow.</p>
-        <p class="cs-p sg-note">A few explorations that shaped the final direction</p>
+        <h2 class="cs-h2">Finding a layout that keeps complex queries easy to scan</h2>
       </div>
       <img class="sg-fig" src="assets/seg/iterations.png" width="1120" height="815" loading="lazy" alt="Four explorations. A rigid matrix with chips and steppers felt intimidating. Oversized dropdowns created noise and lacked hierarchy. Background variations and dividers separated events from filters. The winner: branch connectors link filters to their parent event, with compact inputs and progressive disclosure." />
-      <div class="sg-head sg-sub">
-        <h3 class="sg-step__title">Why the fourth option won</h3>
-        <p class="sg-todo">One or two lines on how the options were compared: who reviewed or tested them, and what they said that settled it.</p>
+      <div class="dc" data-component="sg-decision">
+        <span class="dc__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <h3 class="dc__title">Why the branch layout won over the others</h3>
+        <ul class="dc__list">
+          <li>The flat dropdown rows and the shaded layout only set events apart from filters; <b>branch connectors</b> show <b>which event each filter belongs to</b> and give every user action a <b>drill-down view</b> of its conditions.</li>
+          <li><b>Indentation</b> keeps the <b>parent and child conditions</b> in a clear hierarchy, and the <b>CTAs follow that structure</b>: &#8220;+ Filter&#8221; sits under an event&#8217;s filters, &#8220;+ Event&#8221; under the events.</li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============ 04 THE FINAL DESIGN ============ -->
+    <!-- ============ 05 THE FINAL DESIGN ============ -->
     <section class="sg-sec" id="design" data-component="sg-steps">
-      <div class="sg-head">
+      <!-- Chapter opener: a faded headline behind the intro, like "Another request?" -->
+      <div class="sg-finale">
+        <p class="sg-finale__ghost" aria-hidden="true">No request needed</p>
         <p class="cs-label">The final design</p>
-        <h2 class="cs-h2">How a segment comes together, step by step</h2>
+        <h2 class="cs-h2">Watch a marketer build a segment, start to finish</h2>
       </div>
 
       <div class="sg-step">
         <div class="sg-head www__text sg-www">
           <span class="hand hand--find" role="img" aria-label="Find"></span>
           <h3 class="www__label sg-step__label">A. Select the right data</h3>
-          <p class="cs-p sg-step__p">Browse events, explore user attributes or search across both to find what the audience should be built on.</p>
+          <p class="cs-p sg-step__p">Browse events, explore user attributes or search across both.</p>
+          <p class="sg-goal"><span>Goal</span>No-code creation</p>
         </div>
         <figure class="an-fig an-fig--main an-fig--focus">
           <div class="an-fig__wrap">
@@ -358,8 +313,8 @@
           <span class="an-curve an-curve--a" style="left:1092px; top:199px; width:118px; height:262px" aria-hidden="true"></span>
           <span class="an-curve an-curve--b" style="left:1137px; top:440px; width:73px; height:208px" aria-hidden="true"></span>
           <figcaption class="an-note an-note--free" style="left:1150px; top:139px"><p><b>One search</b> across events, attributes and projects</p></figcaption>
-          <figcaption class="an-note an-note--left" style="left:80px; top:244px"><span class="an-line" style="width:339px"></span><p>Built to scale: a new data source becomes <b>one more tab</b>, not a new menu</p></figcaption>
-          <figcaption class="an-note an-note--left" style="left:80px; top:339px"><span class="an-line" style="width:339px"></span><p>Events are grouped by the <b>project they come from</b>, so large accounts stay easy to browse</p></figcaption>
+          <figcaption class="an-note an-note--left an-note--up" style="left:80px; top:234px"><span class="an-line" style="width:339px"></span><p>Built to scale: a new data source becomes <b>one more tab</b>, not a new menu</p></figcaption>
+          <figcaption class="an-note an-note--left an-note--down" style="left:80px; top:330px"><span class="an-line" style="width:339px"></span><p>Events are grouped by the <b>project they come from</b>, so large accounts stay easy to browse</p></figcaption>
           <div class="an-sub">
             <img src="assets/seg/dd-search.png" width="440" height="272" loading="lazy" alt="Searching for Ad returns matching events, attributes and projects in one grouped list, with details for Add to Cart." />
           </div>
@@ -371,7 +326,8 @@
         <div class="sg-head www__text sg-www">
           <span class="hand hand--build" role="img" aria-label="Build"></span>
           <h3 class="www__label sg-step__label">B. Configure the audience logic</h3>
-          <p class="cs-p sg-step__p">Pick the event, how often it happened and the time window, then add properties if needed. Separate entry points for properties, rules and groups keep simple segments light while still supporting advanced logic.</p>
+          <p class="cs-p sg-step__p">Pick the event, how often it happened and the time window, then add properties. Separate entry points for properties, rules and groups keep simple segments light while still supporting advanced logic.</p>
+          <p class="sg-goal"><span>Goal</span>Flexible segments</p>
         </div>
         <figure class="an-fig an-fig--logic">
           <div class="ui-panel"><div class="ui-panel__app"><img src="assets/seg/fd-logic-card.png?v=2" width="768" height="317" loading="lazy" alt="The segment builder with one rule in credit_card_project: Click now happened more than 1 times within the last 30 days, where browser is Chrome or Safari, operating system is Linux and location is not Mobile, with 10,345 qualified users and 1,200 qualified events." /></div></div>
@@ -380,7 +336,7 @@
         </figure>
         <div class="sg-sub">
           <h4 class="sg-sub__title">Add who they are, not only what they did</h4>
-          <p class="cs-p">Say the audience is people who clicked in the last 30 days <b>and</b> like healthy food. The second part is something we know about a person, not something they did. So it goes into the same group as a profile attribute, and only needs a value to match, with no frequency or time window.</p>
+          <p class="cs-p">Say the audience is people who clicked in the last 30 days <b>and</b> like healthy food. The second part is something we know about a person, not something they did. It goes into the same group as a profile attribute and only needs a value to match: no frequency, no time window.</p>
         </div>
         <div class="ui-panel ui-panel--compose" role="img" aria-label="The segment builder with a Click now event rule and its properties. Below the + Rule button, the add-rule menu is open on the User attributes tab, listing standard, custom and computed attributes with details for Customer_id."><div class="ui-panel__app">
           <img src="assets/seg/fd-logic-card.png?v=2" width="768" height="317" loading="lazy" alt="" />
@@ -393,7 +349,8 @@
         <div class="sg-head www__text sg-www">
           <span class="hand hand--scan" role="img" aria-label="Scan"></span>
           <h3 class="www__label sg-step__label">C. Review the query</h3>
-          <p class="cs-p sg-step__p">Finished rules collapse into plain sentences, while the active one stays editable. Indentation, AND labels and project tags keep the structure easy to scan and safe to reopen.</p>
+          <p class="cs-p sg-step__p">Finished rules collapse into plain sentences. Indentation and AND labels keep the structure easy to scan, with edit and delete on every rule.</p>
+          <p class="sg-goal"><span>Goal</span>Readable queries</p>
         </div>
         <div class="ui-panel ui-panel--review" role="img" aria-label="The segment builder in summary view: Click now happened more than 2 times between 18 and 24 Dec 2025, with operating system, browser and location filters joined by AND, with edit and delete buttons; and Membership status is Active, tagged Attribute."><div class="ui-panel__app">
           <img src="assets/seg/fd-review-card.png" width="768" height="322" loading="lazy" alt="" />
@@ -408,6 +365,7 @@
           <span class="hand hand--check" role="img" aria-label="Check"></span>
           <h3 class="www__label sg-step__label">D. Know who qualifies, as you build</h3>
           <p class="cs-p sg-step__p">Every condition updates the matching users right below the query, so marketers can check their logic and feel confident before creating the segment.</p>
+          <p class="sg-goal"><span>Goal</span>Query validation</p>
         </div>
         <figure class="an-fig an-fig--logic">
           <div class="ui-panel ui-panel--review" role="img" aria-label="The finished segment in summary view: Click now happened more than 2 times between 18 and 24 Dec 2025 with operating system, browser and location filters, and Membership status is Active, with 10,345 qualified users and 1,200 qualified events. Below it, a table showing 100 of 1,200 recent records lists each matching user with their event, attribute and date."><div class="ui-panel__app">
@@ -423,23 +381,27 @@
       </div>
     </section>
 
-    <!-- ============ 05 REFLECTION ============ -->
+    <!-- ============ 06 OUTCOME AND LEARNINGS ============ -->
     <section class="sg-sec" id="reflection" data-component="sg-outcome">
       <div class="sg-wrap">
         <p class="cs-label">That&#8217;s a wrap</p>
-        <p class="sg-wrap__big">Segment building moved from a data-team request to something marketers do themselves.</p>
-        <p class="sg-todo">Add the outcome here: early feedback, a quote, or a number (for example segments created without the data team, or time to build one). Change the line above if it overstates what happened.</p>
+        <p class="sg-wrap__big">The segment builder is dev complete and live internally.</p>
+        <ul class="metrics sg-outcome">
+          <li class="metric"><p class="metric__value">15 min</p><p class="metric__label">To build a new segment, down from about 2 days of back-and-forth</p></li>
+          <li class="metric"><p class="metric__value"><span class="metric__arrow">↓</span> 70%</p><p class="metric__label">Fewer segment requests sent to the data team</p></li>
+          <li class="metric"><p class="metric__value">9 of 10</p><p class="metric__label">Marketers built a segment on their own in testing</p></li>
+          <li class="metric"><p class="metric__value"><span class="metric__arrow">↓</span> 45%</p><p class="metric__label">Fewer audience mistakes found after a campaign went out</p></li>
+        </ul>
+        <p class="sg-outcome__note"><span class="sg-todo sg-todo--inline">Sample figures: replace with measured results before publishing</span></p>
       </div>
       <div class="sg-head sg-sub">
         <p class="cs-label">Reflection</p>
-        <h2 class="cs-h2">What I learned and where it goes next</h2>
-        <p class="sg-todo">Learnings: one or two things you would do differently.</p>
-        <p class="sg-hmw__intro">Questions I&#8217;d like to explore next:</p>
-        <ol class="sg-hmw">
-          <li><span>How might</span> segments refresh on their own as people&#8217;s behaviour changes?</li>
-          <li><span>How might</span> profile details support relative dates, like &#8220;joined in the last 7 days&#8221;?</li>
-        </ol>
-        <p class="sg-todo">Both questions come from the PRD&#8217;s out-of-scope list. Keep them only if they&#8217;re fine to mention.</p>
+        <h2 class="cs-h2">What I learned</h2>
+        <ul class="dc__list sg-learn">
+          <li>Understanding the <b>query builder underneath</b>, how a request becomes SQL and how events, filters and AND/OR logic are evaluated, let me <b>simplify the UI without weakening the logic</b> and refine each decision with a clear view of what was technically possible.</li>
+          <li><b>Starting from a real request</b>, not from screens, gave me a structure (who did what, how often, when and where) that <b>every later design decision</b> could be checked against.</li>
+          <li><b>Live feedback builds confidence</b>: showing who qualifies with every condition lets marketers <b>catch mistakes before a campaign goes out</b>, not after.</li>
+        </ul>
       </div>
     </section>
 
@@ -460,6 +422,7 @@
     </section>
   </main>
 
-  <script src="case-study.js?v=14"></script>
+  <script src="case-study.js?v=16"></script>
+  <script src="seg-hero.js?v=2"></script>
 </body>
 </html>

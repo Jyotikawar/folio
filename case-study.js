@@ -180,6 +180,26 @@ if (toc) {
   showToc();
   window.addEventListener('scroll', showToc, { passive: true });
   roomy.addEventListener('change', showToc);
+
+  /* Names show by default. While the rail would sit on top of a visual or an annotation, fold back to numbers only. */
+  const list = toc.querySelector('ol');
+  const names = [...toc.querySelectorAll('em')];
+  const solids = [...document.querySelectorAll('main img, main figcaption p, .sg-ticket__card, .sg-wrap, .sg-gap > div, .ds__frame, .cs-next .cs-label, .cs-next .case')]
+    .filter((el) => !toc.contains(el));
+  const fit = () => {
+    const box = list.getBoundingClientRect();
+    const right = Math.max(...names.map((n) => n.getBoundingClientRect().right));
+    const covered = solids.some((el) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || r.bottom < box.top - 8 || r.top > box.bottom + 8) return false;
+      return Math.min(r.right, right) - Math.max(r.left, box.left) > 16;
+    });
+    toc.classList.toggle('is-compact', covered);
+  };
+  fit();
+  window.addEventListener('scroll', fit, { passive: true });
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
 }
 
 /* ---------- Segmentation: rewind line ----------
