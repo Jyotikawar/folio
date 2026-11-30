@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=43" />
-  <link rel="stylesheet" href="case-study.css?v=185" />
+  <link rel="stylesheet" href="case-study.css?v=190" />
   <link rel="stylesheet" href="seg-hero.css?v=2" />
 </head>
 <body class="cs">
@@ -26,7 +26,7 @@
   </nav>
 
   <!-- ============ HERO ============ -->
-  <header class="cs-hero" data-component="cs-hero">
+  <header class="cs-hero sg-hero" data-component="cs-hero">
     <div class="cs-hero__grid" aria-hidden="true"></div>
     <div class="cs-hero__inner">
       <div class="cs-hero__shot hd is-prop is-chrome is-safari is-result" data-component="seg-hero-demo" role="img" aria-label="Segment builder demo: a marketer adds a Browser property to an Add to cart rule, picks Chrome and Safari, and sees how many users qualify">
@@ -55,12 +55,11 @@
       </div>
       <div class="cs-hero__text">
         <h1 class="cs-hero__title">How I made audience segmentation easier for non-technical users</h1>
-        <p class="cs-hero__sub">A visual query builder that lets marketers define audience segments from customer attributes and behavioural events, without writing SQL.</p>
-        <p class="sg-read">3 min read</p>
+        <p class="cs-hero__sub">A visual query builder that lets marketers build audiences without writing SQL.</p>
         <dl class="cs-meta">
           <div><dt>Role</dt><dd>Product designer, end-to-end</dd></div>
-          <div><dt>Status</dt><dd>Dev complete, live internally</dd></div>
-          <div><dt>Team and timeline</dt><dd><span class="sg-todo sg-todo--inline">Add who you worked with and how long it took</span></dd></div>
+          <div><dt>Team</dt><dd>Solo designer, 1 product manager, 4 engineers</dd></div>
+          <div><dt>Duration</dt><dd>1 month</dd></div>
         </dl>
       </div>
     </div>
@@ -422,7 +421,22 @@
     </section>
   </main>
 
-  <script src="case-study.js?v=16"></script>
+  <!-- ============ FOOTER (same as the home page, with a single mail CTA) ============ -->
+  <footer class="footer" data-component="footer">
+    <div class="footer__copy">
+      <span class="pill"><img src="assets/dot-green.svg" alt="" />Open to full time opportunities &amp; collaboration</span>
+      <h2 class="footer__title">
+        <img class="footer__brush" src="assets/brush-highlight.svg" alt="" aria-hidden="true" draggable="false" />
+        Let's design thoughtful magic together
+      </h2>
+      <div class="cta-row">
+        <a class="btn btn--dark" href="mailto:jyotikawar2@gmail.com"><img src="assets/envelope-white.svg" alt="" />Drop me a mail</a>
+      </div>
+    </div>
+    <p class="footer__big" aria-hidden="true">Think.Simplify.Design.</p>
+  </footer>
+
+  <script src="case-study.js?v=17"></script>
   <script src="seg-hero.js?v=2"></script>
 </body>
 </html>

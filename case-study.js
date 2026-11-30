@@ -176,7 +176,10 @@ if (toc) {
     entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
   }, { rootMargin: '-40% 0px -55% 0px' });
   chapters.forEach((c) => io.observe(c));
-  const showToc = () => toc.classList.toggle('is-visible', roomy.matches && hero.getBoundingClientRect().bottom < 0);
+  const footer = document.querySelector('[data-component="footer"]');
+  /* Past the hero, and gone again once the footer reaches the rail */
+  const showToc = () => toc.classList.toggle('is-visible', roomy.matches && hero.getBoundingClientRect().bottom < 0
+    && (!footer || footer.getBoundingClientRect().top > toc.querySelector('ol').getBoundingClientRect().bottom + 24));
   showToc();
   window.addEventListener('scroll', showToc, { passive: true });
   roomy.addEventListener('change', showToc);

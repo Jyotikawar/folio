@@ -805,7 +805,16 @@ a.bridge-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(4
 .sg-step__title { font-size: 16px; line-height: 21px; font-weight: 700; color: var(--ink); }
 .sg-step__p { margin-top: 8px; }
 .sg-step .sg-fig { margin-top: 40px; }
-.sg-next { padding-top: 120px; }
+.sg-next { padding-top: 120px; display: flex; flex-direction: column; align-items: center; }
+/* A compact, centred card: the shot on top, the text below */
+.sg-next .case { width: 560px; flex-direction: column; gap: 20px; min-height: 0; padding: 16px 16px 24px; }
+.sg-next .case__shot { order: -1; width: 100%; height: auto; aspect-ratio: 600 / 334; margin-left: 0; border-radius: 12px; }
+.sg-next .case__text { width: auto; gap: 12px; padding: 0 8px; }
+.sg-next .case__text h3 { font-size: 20px; }
+.sg-next .case__text p { font-size: 16px; line-height: 23px; }
+.sg-next .tags li { font-size: 14px; line-height: 20px; }
+.sg-next .case__icon { width: 64px; height: 64px; right: -24px; }
+.sg-next .case__icon img { width: 32px; height: 32px; }
 
 /* Segmentation: sections waiting on Jyoti's input. Remove each .sg-todo once its content is filled in. */
 .sg-todo {
@@ -821,18 +830,12 @@ a.bridge-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(4
 .sg-sub { margin-top: 56px; }
 .sg-fig--frame { border: 1px solid #e6e8ea; border-radius: 12px; }
 
+/* Segmentation hero: demo + text centred as one 1360 group (40px each side), so it sits on the centred grid */
+.sg-hero .cs-hero__inner { padding: 196px 40px 0; gap: 48px; align-items: center; }
+.sg-hero .cs-hero__text { width: 512px; }
+.sg-hero .cs-hero__title { width: auto; }
+
 /* ---------- Segmentation: chapter layout inspired by long-form case studies ---------- */
-.sg-read {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 4px 12px;
-  border-radius: 99px;
-  background: #f6f7f9;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--muted);
-}
-.sg-read + .cs-meta { margin-top: 20px; gap: 18px; }
 .sg-sec[id] { scroll-margin-top: 96px; }
 .sg-sec--tight { padding-top: 64px; }
 
