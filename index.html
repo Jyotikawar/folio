@@ -11,7 +11,7 @@
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/600.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/700.css" rel="stylesheet" />
   <!-- bump ?v= after editing so browsers don't serve a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="styles.css?v=61" />
   <script src="main.js?v=23" defer></script>
 </head>
 <body>
@@ -82,18 +82,30 @@
     </div>
 
     <!-- Design toolkit folder — component set 1416:8044.
-         Default (1416:8043) = closed; hover → Variant2 (1416:8045) = open, Smart Animate 300ms ease-out. -->
-    <div class="toolkit draggable" data-component="toolkit" tabindex="0" role="button" aria-expanded="false" aria-label="My design toolkit">
-      <!-- Only in the open variant: tool icons -->
-      <img class="toolkit__tool toolkit__tool--figma"  src="assets/tools/tool-5.png" alt="Figma" draggable="false" />
-      <img class="toolkit__tool toolkit__tool--claude" src="assets/tools/tool-1.png" alt="Claude" draggable="false" />
-      <span class="toolkit__tool toolkit__tool--framer"><img src="assets/tools/tool-3.png" alt="Framer" draggable="false" /></span>
-      <img class="toolkit__tool toolkit__tool--notion" src="assets/tools/tool-2.png" alt="Notion" draggable="false" />
-      <img class="toolkit__tool toolkit__tool--jira"   src="assets/tools/tool-4.png" alt="Jira" draggable="false" />
-      <span class="toolkit__tool toolkit__tool--code"><img src="assets/tools/tool-6.png" alt="Code" draggable="false" /></span>
-
+         Default (1416:8043) = closed; hover → Variant2 (1416:8045) = open, Smart Animate 300ms ease-out.
+         The skill chips live inside the folder, between its back and its front panel, so they are tucked
+         away when it is closed and rise out of it, fanning open, when it opens. -->
+    <div class="toolkit draggable" data-component="toolkit" tabindex="0" role="button" aria-expanded="false"
+         aria-label="My design toolkit: AI experiences, design systems, 0→1 products, product thinking">
       <div class="folder">
         <span class="folder__tab" aria-hidden="true"></span>
+
+        <!-- Chip icons: Phosphor Icons, bold weight (phosphoricons.com, MIT) -->
+        <ul class="skills" aria-hidden="true">
+          <li class="skill skill--ai skill--blue" style="--i:0">
+            <span class="skill__icon"><svg viewBox="0 0 256 256" data-icon="ph:sparkle-bold"><path d="M199,125.31l-49.88-18.39L130.69,57a19.92,19.92,0,0,0-37.38,0L74.92,106.92,25,125.31a19.92,19.92,0,0,0,0,37.38l49.88,18.39L93.31,231a19.92,19.92,0,0,0,37.38,0l18.39-49.88L199,162.69a19.92,19.92,0,0,0,0-37.38Zm-63.38,35.16a12,12,0,0,0-7.11,7.11L112,212.28l-16.47-44.7a12,12,0,0,0-7.11-7.11L43.72,144l44.7-16.47a12,12,0,0,0,7.11-7.11L112,75.72l16.47,44.7a12,12,0,0,0,7.11,7.11L180.28,144ZM140,40a12,12,0,0,1,12-12h12V16a12,12,0,0,1,24,0V28h12a12,12,0,0,1,0,24H188V64a12,12,0,0,1-24,0V52H152A12,12,0,0,1,140,40ZM252,88a12,12,0,0,1-12,12h-4v4a12,12,0,0,1-24,0v-4h-4a12,12,0,0,1,0-24h4V72a12,12,0,0,1,24,0v4h4A12,12,0,0,1,252,88Z"/></svg></span>AI experiences
+          </li>
+          <li class="skill skill--systems skill--purple" style="--i:1">
+            <span class="skill__icon"><svg viewBox="0 0 256 256" data-icon="ph:squares-four-bold"><path d="M100,36H56A20,20,0,0,0,36,56v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,100,36ZM96,96H60V60H96ZM200,36H156a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V56A20,20,0,0,0,200,36Zm-4,60H160V60h36Zm-96,40H56a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V156A20,20,0,0,0,100,136Zm-4,60H60V160H96Zm104-60H156a20,20,0,0,0-20,20v44a20,20,0,0,0,20,20h44a20,20,0,0,0,20-20V156A20,20,0,0,0,200,136Zm-4,60H160V160h36Z"/></svg></span>design systems
+          </li>
+          <li class="skill skill--zero-one skill--green" style="--i:2">
+            <span class="skill__icon"><svg viewBox="0 0 256 256" data-icon="ph:rocket-launch-bold"><path d="M227.85,46.89a20,20,0,0,0-18.74-18.74c-13.13-.77-46.65.42-74.48,28.24L131,60H74.36a19.83,19.83,0,0,0-14.14,5.86L25.87,100.19a20,20,0,0,0,11.35,33.95l37.14,5.18,42.32,42.32,5.19,37.18A19.88,19.88,0,0,0,135.34,235a20.13,20.13,0,0,0,6.37,1,19.9,19.9,0,0,0,14.1-5.87l34.34-34.35A19.85,19.85,0,0,0,196,181.64V125l3.6-3.59C227.43,93.54,228.62,60,227.85,46.89ZM76,84h31L75.75,115.28l-27.23-3.8ZM151.6,73.37A72.27,72.27,0,0,1,204,52a72.17,72.17,0,0,1-21.38,52.41L128,159,97,128ZM172,180l-27.49,27.49-3.8-27.23L172,149Zm-72,22c-8.71,11.85-26.19,26-60,26a12,12,0,0,1-12-12c0-33.84,14.12-51.32,26-60A12,12,0,1,1,68.18,175.3C62.3,179.63,55.51,187.8,53,203c15.21-2.51,23.37-9.3,27.7-15.18A12,12,0,1,1,100,202Z"/></svg></span>0→1 products
+          </li>
+          <li class="skill skill--product skill--blue" style="--i:3">
+            <span class="skill__icon"><svg viewBox="0 0 256 256" data-icon="ph:lightbulb-bold"><path d="M180,232a12,12,0,0,1-12,12H88a12,12,0,0,1,0-24h80A12,12,0,0,1,180,232Zm40-128a91.51,91.51,0,0,1-35.17,72.35A12.26,12.26,0,0,0,180,186v2a20,20,0,0,1-20,20H96a20,20,0,0,1-20-20v-2a12,12,0,0,0-4.7-9.51A91.57,91.57,0,0,1,36,104.52C35.73,54.69,76,13.2,125.79,12A92,92,0,0,1,220,104Zm-24,0a68,68,0,0,0-69.65-68C89.56,36.88,59.8,67.55,60,104.38a67.71,67.71,0,0,0,26.1,53.19A35.87,35.87,0,0,1,100,184h56.1A36.13,36.13,0,0,1,170,157.49,67.68,67.68,0,0,0,196,104Zm-20.07-5.32a48.5,48.5,0,0,0-31.91-40,12,12,0,0,0-8,22.62,24.31,24.31,0,0,1,16.09,20,12,12,0,0,0,23.86-2.64Z"/></svg></span>product thinking
+          </li>
+        </ul>
+
         <!-- Front panel: one element that tilts from the closed card (1416:8057) into the open flap (1416:8055) -->
         <span class="folder__front" aria-hidden="true"></span>
         <span class="folder__label">My design toolkit</span>
@@ -238,13 +250,6 @@
 
             <img class="about__tape" src="assets/tape.png" alt="" aria-hidden="true" />
           </div>
-
-          <!-- Stickers: drag them around (same .draggable behaviour as the hero collage) -->
-          <ul class="stickers" aria-label="What I bring">
-            <li class="sticker sticker--violet draggable" tabindex="0">0→1 products</li>
-            <li class="sticker sticker--ink draggable" tabindex="0">AI experiences</li>
-            <li class="sticker sticker--lilac draggable" tabindex="0">systems thinker</li>
-          </ul>
 
           <img class="about__doodle" src="assets/doodle-girl.png" alt="" aria-hidden="true" />
           <div class="socials">

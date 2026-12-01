@@ -1,6 +1,7 @@
 /* ---------- Tokens ---------- */
 :root {
   --gray-1: #333333;
+  --gray-2: #4f4f4f;
   --gray-5: #e0e0e0;
   --border: #e5e5e5;
   --text: #14181b;
@@ -8,7 +9,7 @@
   --violet: #826cfe;
   --plum: #ae4c8d;
   --sticky-ink: #5a4200;
-  --grid: rgba(184, 189, 194, 0.2);
+  --grid: rgba(184, 189, 194, 0.32); /* home hero grid lines */
 
   --font-sans: "Figtree", system-ui, -apple-system, sans-serif;
   --font-code: "Cascadia Code", "Cascadia Mono", ui-monospace, Menlo, monospace;
@@ -66,16 +67,19 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
 }
 
+/* Vertical lines sit every 60px from x = 200 to 1220 (design frame). The grid box runs 21px past the
+   outermost vertical line on both sides, so the horizontal lines stay open at the left and right edges. */
 .hero__grid {
   position: absolute;
-  left: calc(var(--stage) + 200px);
+  left: calc(var(--stage) + 179px);
   top: 60px;
-  width: 1041px;
+  width: 1062px;
   height: 641px;
   background-image:
     linear-gradient(to right, var(--grid) 0.75px, transparent 0.75px),
     linear-gradient(to bottom, var(--grid) 0.75px, transparent 0.75px);
   background-size: 60px 60px;
+  background-position: 21px 0;
 }
 
 .hero__fade { position: absolute; pointer-events: none; }
@@ -368,8 +372,8 @@ a { color: inherit; text-decoration: none; }
 
 /* Design toolkit — component set 1416:8044.
    Default variant = closed; Variant2 = open. The Figma prototype switches to
-   Variant2 on hover with Smart Animate (300ms, ease-out) and back when the hover ends:
-   layers in only one variant dissolve, matching layers tween. */
+   Variant2 on hover with Smart Animate (300ms, ease-out) and back when the hover ends.
+   Opening also lifts the skill chips out of the folder (see "Skill chips" below). */
 .toolkit {
   --rot: 0deg;
   --hover-tilt: 0deg;
@@ -381,24 +385,6 @@ a { color: inherit; text-decoration: none; }
   height: 251.89px;
   z-index: 6;
 }
-.toolkit__tool {
-  position: absolute;
-  width: 38px;
-  height: 38px;
-  object-fit: cover;
-  transform: rotate(6.14deg);
-  opacity: 0;
-  transition: opacity var(--folder-anim);
-}
-.toolkit__tool--figma  { left: 7.13px;   top: 41.18px; width: 32px; height: 32px; }
-.toolkit__tool--claude { left: 53.32px;  top: 23.35px; }
-.toolkit__tool--framer { left: 108.2px;  top: 2.13px;  width: 42px; height: 42px; overflow: hidden; }
-.toolkit__tool--framer img { position: absolute; width: 192.86%; height: 144.64%; left: -46.43%; top: -21.43%; }
-.toolkit__tool--notion { left: 161.2px;  top: 21.13px; }
-.toolkit__tool--jira   { left: 204.84px; top: 60.6px; }
-.toolkit__tool--code   { left: 231.07px; top: 101px; width: 32px; height: 32px; overflow: hidden; transform: none; }
-.toolkit__tool--code img { position: absolute; width: 133.33%; height: 133.33%; left: -16.67%; top: -16.67%; }
-
 .folder {
   position: absolute;
   left: 27.8px;
@@ -458,8 +444,79 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 
+/* ---- Skill chips ----
+   Four borderless pastel pills in the work-card shades (blue, purple, green) with the icon in a white-ringed circle,
+   set in the portfolio type (Figtree).
+   They sit inside .folder, after the back panel and before .folder__front, so the front panel covers them.
+   Closed: the chips stay stacked down inside the folder, about 60% of the bunch peeking over
+   the front panel, at (--x + --cx, --cy) with a gentler tilt (--cr).
+   Open: they spring up into a scattered pile spilling out of the folder at (--x, --y, --r),
+   one after another (--i), every label readable. Later chips sit on top of earlier ones. */
+.skills {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.skill {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 14px 4px 4px;
+  border-radius: 99px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font: 600 13px/16px var(--font-sans);
+  white-space: nowrap;
+  box-shadow: 0 0 0 .5px var(--chip-line), 0 4px 12px -4px rgba(20, 24, 27, .2);
+  transform: translate(var(--cx), calc(var(--cy) - var(--y))) rotate(var(--cr));
+  transition: transform .4s var(--ease-out);
+}
+/* Shades from the "My work" card icon badges (.case__icon--blue / --purple / --green).
+   Chip: a light tint of the badge, outlined 0.5px in one shade darker (--chip-line).
+   Icon circle: lighter still, with a 0.5px white ring. Icon in the badge's icon colour, label in a deep tone of it. */
+.skill--blue   { --chip-bg: #e7f0fb; --chip-line: #c5d9f1; --chip-icon-bg: #f7fafe; --chip-accent: #3083d3; --chip-ink: #1b4f86; }
+.skill--purple { --chip-bg: #f6ecfa; --chip-line: #e5cdf0; --chip-icon-bg: #fdfaff; --chip-accent: #be6fd7; --chip-ink: #6b2d84; }
+.skill--green  { --chip-bg: #e5f6ed; --chip-line: #c2e7d3; --chip-icon-bg: #f6fcf9; --chip-accent: #40b480; --chip-ink: #1f6b4a; }
+
+/* Icon badge: circle in a lighter tint of the chip's shade, 0.5px white ring, icon in the accent colour */
+.skill__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--chip-icon-bg);
+  box-shadow: 0 0 0 .5px #fff;
+  color: var(--chip-accent);
+}
+/* Phosphor icons (bold weight) are filled shapes on a 256 grid */
+.skill svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+/* Open pile (--x, --y, --r) and closed stack (--cx, --cy, --cr), in the folder's own (slightly rotated) frame.
+   Open: a scattered pile that is free to spill past the folder's sides, every label readable.
+   Closed: fanned out sideways inside the folder's 200px width (open x + --cx), each chip a step to the right
+   and slightly lower than the one behind it, so every chip's icon and top edge peek out; about 60% of the
+   stack shows above the front panel (top edge at y ≈ 43px). */
+.skill--ai       { --x: -14px; --y: -46px; --r: -14deg; --cx: 16px; --cy: 19px; --cr: -3deg; }
+.skill--systems  { --x: 104px; --y: -26px; --r: 8deg; --cx: -85px; --cy: 22px; --cr: 3deg; }
+.skill--zero-one { --x: -26px; --y: 10px; --r: -6deg; --cx: 63px; --cy: 25px; --cr: -2deg; }
+.skill--product  { --x: 104px; --y: 16px; --r: 5deg; --cx: -52px; --cy: 28px; --cr: 2deg; }
+
+.toolkit:is(:hover, :focus-visible, .is-open) .skill {
+  transform: translate(0, 0) rotate(var(--r));
+  transition: transform .55s var(--ease-spring) calc(var(--i) * 40ms);
+}
+
 /* ---- Open state (Variant2): hover, keyboard focus, or tapped open on touch ---- */
-.toolkit:is(:hover, :focus-visible, .is-open) .toolkit__tool { opacity: 1; }
 .toolkit:is(:hover, :focus-visible, .is-open) .folder__front {
   transform: translateX(-0.7px) skewX(-10.65deg);
   border-radius: 7px;
@@ -575,21 +632,21 @@ a { color: inherit; text-decoration: none; }
   width: 471px;
   flex-shrink: 0;
 }
+/* Same type as the About heading (.about__copy h3) */
 .case__text h3 {
-  font-size: 24px;
-  font-weight: 600;
-  line-height: normal;
-  white-space: nowrap;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 36px;
 }
 .case__text p {
   font-size: 18px;
   line-height: normal;
-  color: var(--gray-1);
+  color: var(--gray-2);
 }
 .tags { display: flex; gap: 8px; list-style: none; }
 .tags li {
   padding: 2px 12px;
-  border: 1px solid #7c7c7c;
+  border: 1px solid #d9d9d9;
   border-radius: 99px;
   font-size: 16px;
   line-height: 23px;
@@ -1054,36 +1111,6 @@ a { color: inherit; text-decoration: none; }
 .about__wrap.is-shuffled .about__star { animation: star-hop .6s var(--ease-spring); }
 @keyframes star-hop { 40% { transform: translateY(-16px) rotate(-18deg) scale(1.1); } }
 
-/* ---------- About: stickers ----------
-   Pills in the portfolio palette; draggable like the hero pieces. */
-/* A row under the About copy, aligned to its left edge and ending before the socials card */
-.stickers {
-  position: absolute;
-  left: 33px;
-  top: 346px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  list-style: none;
-}
-.sticker {
-  position: relative;
-  padding: 8px 15px;
-  border: 3px solid #fff;
-  border-radius: 99px;
-  font: 600 12px/18px var(--font-code);
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 0 6px 14px -8px rgba(20, 24, 27, .35);
-  --hover-tilt: -3deg;
-}
-.sticker:hover { box-shadow: 0 12px 20px -10px rgba(20, 24, 27, .4); }
-.sticker--violet { --rot: -3deg; background: var(--violet); color: #fff; }
-.sticker--ink    { --rot: 2deg;  background: var(--text); color: #e5e7e8; }
-.sticker--lilac  { --rot: -2deg; background: #ece8ff; color: #5b45d6; }
-
 /* ---------- Footer ---------- */
 .footer {
   position: relative;
@@ -1199,11 +1226,9 @@ a { color: inherit; text-decoration: none; }
   .case, .case--reverse { flex-direction: column; }
   .case--reverse .case__text { order: -1; }
   .case__text, .case__shot { width: 100%; height: auto; margin: 0; }
-  .case__text h3 { white-space: normal; }
   .case__icon--right { right: -12px; }
   .about__row { flex-direction: column; align-items: center; gap: 32px; }
   .photo--back, .about__tape, .about__doodle, .socials { display: none; }
-  .stickers { position: static; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
   .footer__big { font-size: 8vw; }
 }
 
