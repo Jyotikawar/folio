@@ -1416,29 +1416,73 @@ a.bridge-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(4
 .sg-toc em { opacity: 1; transform: none; }
 .sg-toc.is-compact ol:not(:hover):not(:focus-within) em { opacity: 0; transform: translateX(-6px); pointer-events: none; }
 
-/* Priya's journey (Figma: Conversations 1070:7560): alternating beats joined by hand-drawn curves */
-.pj { position: relative; margin-top: 72px; }
-.pj__k { font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--blue); }
-.pj__intro { margin-top: 8px; font-size: 18px; line-height: 28px; color: var(--body); }
-.pj__wrap { position: relative; margin-top: 54px; }
-.pj__stack { position: relative; z-index: 1; margin: 0; padding: 0; list-style: none; display: grid; gap: 84px; }
-.pj__beat { display: flex; align-items: center; justify-content: space-between; }
-.pj__copy { width: 384px; display: grid; gap: 6px; }
-.pj__copy--r { width: 360px; }
-.pj__title { margin: 0; font-size: 20px; line-height: 31px; font-weight: 500; color: var(--ink); }
-.pj__text { font-size: 16px; line-height: 23px; color: #4b4f53; }
-.pj__vis { position: relative; flex: none; width: 220px; }
-.pj__vis img { display: block; max-width: none; }
-.pj__vis--1 { height: 146.67px; overflow: hidden; }
-.pj__vis--1 img { position: absolute; left: -8.57%; top: -7.14%; width: 114.29%; height: 114.29%; object-fit: cover; }
-.pj__vis--2 { height: 128.07px; }
-.pj__vis--2 img { width: 100%; height: 100%; object-fit: cover; }
-.pj__vis--3 { height: 132.86px; }
-.pj__vis--3 img { position: absolute; left: -17px; top: 0; width: 254px; height: 100%; object-fit: cover; }
-.pj__curve { position: absolute; z-index: 0; max-width: none; pointer-events: none; }
-.pj__curve--1 { left: 176px; top: 64.57px; width: 385px; height: 182px; }
-.pj__curve--2 { left: 167px; top: 350px; width: 404px; height: 141px; }
-.pj + .sg-gap { margin-top: 112px; }
+/* A typical request, as a floating message thread: the marketer on the right in blue, the data team on the left in grey,
+   each bubble with a small tail pointing at its sender. No window or background behind it.
+   Avatars are cropped from the journey illustration (beat-3.png) so the chat keeps the case study's drawing style. */
+.pchat { margin-top: 96px; }
+/* Framing header: centred, clearly a lead-in to an example rather than part of the conversation */
+.pchat__head { display: grid; justify-items: center; gap: 12px; max-width: 560px; margin: 0 auto; text-align: center; }
+.pchat__tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 10px; border-radius: 99px; background: #eaf3fd;
+  font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--blue); }
+.pchat__tag svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.pchat__title { margin: 0; font-size: 24px; line-height: 32px; font-weight: 500; color: var(--ink); }
+
+/* Cast: who is talking, laid out like the chat (data team left, marketer right), joined by a dashed line */
+.pchat__cast { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding: 16px 20px; border: 1px solid #eceef0; border-radius: 16px; }
+.pchat__person { display: flex; align-items: center; gap: 12px; }
+.pchat__person--me { flex-direction: row-reverse; text-align: right; }
+.pchat__person p { display: grid; font-size: 13px; line-height: 18px; color: var(--muted); }
+.pchat__person strong { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink); }
+.pchat__link { flex: 1; height: 0; border-top: 1.5px dashed #cfd3d8; }
+
+.pchat__window { margin-top: 28px; }
+.pchat__thread { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+
+.pchat__day { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #9aa0a6; }
+.pchat__day:first-child { margin-top: 0; }
+.pchat__day::before, .pchat__day::after { content: ""; flex: 1; height: 1px; background: #eceef0; }
+
+.pchat__msg { display: flex; align-items: center; gap: 14px; max-width: 76%; }
+.pchat__msg--me { flex-direction: row-reverse; margin-left: auto; }
+.pchat__body { display: grid; gap: 8px; justify-items: start; }
+.pchat__msg--me .pchat__body { justify-items: end; }
+
+.pchat__bubble { position: relative; padding: 12px 18px; border-radius: 20px; background: #e9e9eb;
+  font-size: 16px; line-height: 24px; color: var(--ink); }
+.pchat__msg--me .pchat__bubble { background: var(--blue); color: #fff; }
+/* Tail (iMessage style): a rounded hook in the bubble colour (::before), its inner curve cut by a page-white
+   sliver (::after), on the bottom corner nearest the sender's avatar. Only the last bubble of a group gets one. */
+.pchat__bubble::before, .pchat__file::before { content: ""; position: absolute; bottom: 0; left: -7px; width: 20px; height: 20px;
+  background: inherit; border-bottom-right-radius: 16px 14px; }
+.pchat__bubble::after, .pchat__file::after { content: ""; position: absolute; bottom: 0; left: -10px; width: 10px; height: 20px;
+  background: #fff; border-bottom-right-radius: 10px; }
+.pchat__msg--me .pchat__bubble::before { left: auto; right: -7px; border-bottom-right-radius: 0; border-bottom-left-radius: 16px 14px; }
+.pchat__msg--me .pchat__bubble::after { left: auto; right: -10px; border-bottom-right-radius: 0; border-bottom-left-radius: 10px; }
+.pchat__body:has(.pchat__file) .pchat__bubble::before,
+.pchat__body:has(.pchat__file) .pchat__bubble::after { display: none; }
+
+/* Same colour-coded conditions as the SQL comparison below, with dark text so they read on the blue bubble */
+.pchat__bubble mark { color: var(--ink); }
+.pchat__bubble strong { font-weight: 700; }
+.pchat__file { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 20px; background: #e9e9eb;
+  font: 500 14px/20px "Inter", var(--font-sans, sans-serif); color: var(--ink); }
+.pchat__file svg { width: 18px; height: 18px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; }
+
+/* Avatars: faces cropped from the journey illustration, in a thin grey ring */
+.pchat__av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: url("assets/seg/journey/beat-3.png") no-repeat;
+  box-shadow: 0 0 0 1.5px #c9ccd1; }
+.pchat__av--priya { background-color: #efe9fb; background-size: 175px auto; background-position: -30px -27.5px; }
+.pchat__av--rahul { background-color: #e6f0fc; background-size: 290px auto; background-position: -152.5px -68.75px; }
+
+.pchat__note { margin-top: 32px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink); }
+
+/* Messages arrive one after another when the chat scrolls into view (only with JS; static otherwise) */
+.pchat.is-armed .pchat__thread > li { opacity: 0; transform: translateY(8px); transition: opacity .35s var(--ease-out, ease-out), transform .35s var(--ease-out, ease-out); }
+.pchat.is-armed.is-in .pchat__thread > li { opacity: 1; transform: none; transition-delay: calc(var(--n, 0) * 220ms); }
+@media (prefers-reduced-motion: reduce) {
+  .pchat.is-armed .pchat__thread > li { opacity: 1; transform: none; transition: none; }
+}
+.pchat + .sg-gap { margin-top: 112px; }
 
 /* Goals: what I heard from each group, and the goal it led to */
 .rs { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid #e6e8ea; }

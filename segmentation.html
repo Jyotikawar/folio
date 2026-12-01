@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=43" />
-  <link rel="stylesheet" href="case-study.css?v=190" />
+  <link rel="stylesheet" href="case-study.css?v=196" />
   <link rel="stylesheet" href="seg-hero.css?v=2" />
 </head>
 <body class="cs">
@@ -90,37 +90,81 @@
         <h2 class="cs-h2">Marketers knew who they wanted to reach. Only the data team could build the audience.</h2>
         <p class="cs-p">Every segment had to be written as SQL by someone else. Each small change restarted the request, so campaigns waited and targeting ideas went untested.</p>
 
-        <!-- Priya's journey: how a marketer turns intent into an audience today (Figma: Conversations 1070:7560) -->
-        <div class="pj" data-component="sg-journey-story">
-          <p class="pj__k">The journey from intent to execution</p>
-          <p class="pj__intro">To understand it, I looked at how marketers turn customer data into meaningful audience segments.</p>
-          <div class="pj__wrap">
-          <ol class="pj__stack">
-            <li class="pj__beat">
-              <div class="pj__copy">
-                <h3 class="pj__title">Priya is a growth marketer at a D2C brand</h3>
-                <p class="pj__text">She wants to run a campaign for users who have been active recently, haven&#8217;t purchased in the last 30 days and are interested in healthy food.</p>
-              </div>
-              <div class="pj__vis pj__vis--1"><img src="assets/seg/journey/beat-1.png" alt="Priya thinking at her laptop." loading="lazy" /></div>
-            </li>
-            <li class="pj__beat pj__beat--flip">
-              <div class="pj__vis pj__vis--2"><img src="assets/seg/journey/beat-2.png" alt="Priya puzzling over a SQL query." loading="lazy" /></div>
-              <div class="pj__copy pj__copy--r">
-                <h3 class="pj__title">She explores customer data</h3>
-                <p class="pj__text">She opens the customer data to figure out which user information (attribute) or user event to use.</p>
-              </div>
-            </li>
-            <li class="pj__beat">
-              <div class="pj__copy">
-                <h3 class="pj__title">She relies on the data and engineering team</h3>
-                <p class="pj__text">That slows her down and delays the campaign, making it harder to run targeted, timely campaigns on her own.</p>
-              </div>
-              <div class="pj__vis pj__vis--3"><img src="assets/seg/journey/beat-3.png" alt="Priya waiting on two teammates from the data team." loading="lazy" /></div>
-            </li>
-          </ol>
-          <img class="pj__curve pj__curve--1" src="assets/seg/journey/curve-1.svg" alt="" aria-hidden="true" />
-          <img class="pj__curve pj__curve--2" src="assets/seg/journey/curve-2.svg" alt="" aria-hidden="true" />
+        <!-- A typical request, told as the chat between a marketer and the data team:
+             one plain-English ask, a clarifying question, a two-day wait, and a small tweak that restarts the queue -->
+        <div class="pchat" data-component="sg-chat">
+          <!-- Framing: says the chat below is an example, and introduces who is talking.
+               The cast row mirrors the chat: the data team on the left, the marketer on the right. -->
+          <header class="pchat__head">
+            <p class="pchat__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Example conversation</p>
+            <h3 class="pchat__title">What one audience request looks like today</h3>
+          </header>
+          <div class="pchat__cast">
+            <div class="pchat__person">
+              <span class="pchat__av pchat__av--rahul" aria-hidden="true"></span>
+              <p><strong>Rahul</strong><span>Data team</span></p>
+            </div>
+            <span class="pchat__link" aria-hidden="true"></span>
+            <div class="pchat__person pchat__person--me">
+              <span class="pchat__av pchat__av--priya" aria-hidden="true"></span>
+              <p><strong>Priya</strong><span>Growth marketer, D2C brand</span></p>
+            </div>
           </div>
+
+          <div class="pchat__window" role="log" aria-label="Chat between Priya, a growth marketer, and Rahul from the data team">
+
+            <ol class="pchat__thread">
+              <li class="pchat__day"><span>Monday</span></li>
+              <li class="pchat__msg pchat__msg--me">
+                <span class="pchat__av pchat__av--priya" aria-hidden="true"></span>
+                <div class="pchat__body">
+                  <p class="pchat__bubble">Hi Rahul! Can you pull an audience for Friday&#8217;s campaign? Users <mark class="sg-c sg-c--1">active in the last 7 days</mark>, <mark class="sg-c sg-c--2">no purchase in 30 days</mark>, who <mark class="sg-c sg-c--3">like healthy food</mark>.</p>
+                </div>
+              </li>
+              <li class="pchat__msg">
+                <span class="pchat__av pchat__av--rahul" aria-hidden="true"></span>
+                <div class="pchat__body">
+                  <p class="pchat__bubble">Sure, adding it to the queue. Quick check: is &#8220;healthy food&#8221; the food_preference attribute, or people who viewed the Healthy category?</p>
+                </div>
+              </li>
+              <li class="pchat__msg pchat__msg--me">
+                <span class="pchat__av pchat__av--priya" aria-hidden="true"></span>
+                <div class="pchat__body">
+                  <p class="pchat__bubble">The attribute, please!</p>
+                </div>
+              </li>
+
+              <li class="pchat__day"><span>Wednesday</span></li>
+              <li class="pchat__msg">
+                <span class="pchat__av pchat__av--rahul" aria-hidden="true"></span>
+                <div class="pchat__body">
+                  <p class="pchat__bubble">Done! 4,120 users.</p>
+                  <p class="pchat__file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"/></svg>healthy_lapsed_users.csv</p>
+                </div>
+              </li>
+              <li class="pchat__msg pchat__msg--me">
+                <span class="pchat__av pchat__av--priya" aria-hidden="true"></span>
+                <div class="pchat__body">
+                  <p class="pchat__bubble">Thanks! That&#8217;s smaller than I expected. Can we try active in the last <strong>14</strong> days instead?</p>
+                </div>
+              </li>
+              <li class="pchat__msg">
+                <span class="pchat__av pchat__av--rahul" aria-hidden="true"></span>
+                <div class="pchat__body">
+                  <p class="pchat__bubble">That&#8217;s a new request. There are 6 ahead of yours.</p>
+                </div>
+              </li>
+
+              <li class="pchat__day"><span>Friday</span></li>
+              <li class="pchat__msg pchat__msg--me">
+                <span class="pchat__av pchat__av--priya" aria-hidden="true"></span>
+                <div class="pchat__body">
+                  <p class="pchat__bubble">Moving the campaign to next week.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <p class="pchat__note">Three conditions, one small tweak, and the campaign slipped a week.</p>
         </div>
 
         <!-- Intent vs. translation: the same three conditions, as the marketer says them and as the SQL they had to wait for -->
@@ -436,7 +480,7 @@
     <p class="footer__big" aria-hidden="true">Think.Simplify.Design.</p>
   </footer>
 
-  <script src="case-study.js?v=17"></script>
+  <script src="case-study.js?v=18"></script>
   <script src="seg-hero.js?v=2"></script>
 </body>
 </html>

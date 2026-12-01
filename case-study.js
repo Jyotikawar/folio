@@ -233,3 +233,13 @@ if (rewind) {
     update();
   }
 }
+
+/* ---------- Segmentation: chat messages arrive in order when the chat scrolls into view ---------- */
+const sgChat = document.querySelector('[data-component="sg-chat"]');
+if (sgChat && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  sgChat.querySelectorAll('.pchat__thread > li').forEach((li, i) => li.style.setProperty('--n', i));
+  sgChat.classList.add('is-armed');
+  new IntersectionObserver((entries, observer) => {
+    if (entries[0].isIntersecting) { sgChat.classList.add('is-in'); observer.disconnect(); }
+  }, { threshold: 0.25 }).observe(sgChat.querySelector('.pchat__window'));
+}
