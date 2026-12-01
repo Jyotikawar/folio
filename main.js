@@ -191,7 +191,7 @@ if (thumb && !prefersReducedMotion) {
 
   lastBlob.addEventListener('animationend', () => thumb.classList.remove('is-playing'));
   thumb.closest('.case').addEventListener('pointerenter', play);
-  thumb.closest('.case').querySelector('.case__link')?.addEventListener('focus', play);
+  thumb.closest('.case').querySelector('.case__cta')?.addEventListener('focus', play);
 
   new IntersectionObserver((entries, observer) => {
     if (entries[0].isIntersecting) { play(); observer.disconnect(); }
