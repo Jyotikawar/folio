@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=43" />
-  <link rel="stylesheet" href="case-study.css?v=196" />
+  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="case-study.css?v=246" />
   <link rel="stylesheet" href="seg-hero.css?v=2" />
 </head>
 <body class="cs">
@@ -66,18 +66,6 @@
   </header>
 
   <main>
-    <!-- ============ CHAPTER NAV (sticky, highlights the chapter in view) ============ -->
-    <nav class="sg-toc" aria-label="Case study chapters" data-component="sg-toc">
-      <ol>
-        <li><a href="#problem"><span>01</span><em>The problem</em></a></li>
-        <li><a href="#research"><span>02</span><em>Research</em></a></li>
-        <li><a href="#goals"><span>03</span><em>Goals</em></a></li>
-        <li><a href="#approach"><span>04</span><em>Approach</em></a></li>
-        <li><a href="#explorations"><span>05</span><em>Explorations</em></a></li>
-        <li><a href="#design"><span>06</span><em>Final design</em></a></li>
-        <li><a href="#reflection"><span>07</span><em>Outcome</em></a></li>
-      </ol>
-    </nav>
 
     <!-- ============ 01 THE PROBLEM ============ -->
     <section class="sg-sec" id="problem" data-component="sg-journey">
@@ -96,15 +84,19 @@
           <!-- Framing: says the chat below is an example, and introduces who is talking.
                The cast row mirrors the chat: the data team on the left, the marketer on the right. -->
           <header class="pchat__head">
-            <p class="pchat__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Example conversation</p>
-            <h3 class="pchat__title">What one audience request looks like today</h3>
+            <p class="cs-label">Example conversation</p>
+            <h3 class="pchat__title">What audience request looks like today</h3>
           </header>
           <div class="pchat__cast">
             <div class="pchat__person">
               <span class="pchat__av pchat__av--rahul" aria-hidden="true"></span>
               <p><strong>Rahul</strong><span>Data team</span></p>
             </div>
-            <span class="pchat__link" aria-hidden="true"></span>
+            <!-- Hand-drawn arrow: Priya's request travelling to Rahul -->
+            <svg class="pchat__link" viewBox="0 0 200 24" aria-hidden="true">
+              <path d="M192 12.5 C 160 11.5, 128 13.5, 96 12.5 S 36 11.8, 10 12.5"/>
+              <path d="M21 5.5 C 17.5 8, 13.5 10.5, 10 12.5 C 13.5 14.5, 17.5 17, 21.5 19.5"/>
+            </svg>
             <div class="pchat__person pchat__person--me">
               <span class="pchat__av pchat__av--priya" aria-hidden="true"></span>
               <p><strong>Priya</strong><span>Growth marketer, D2C brand</span></p>
@@ -165,6 +157,10 @@
             </ol>
           </div>
           <p class="pchat__note">Three conditions, one small tweak, and the campaign slipped a week.</p>
+          <div class="pchat__challenge">
+            <p class="cs-label">The challenge</p>
+            <p class="pchat__challenge-q">How might we let marketers build and adjust audiences on their own, without SQL or a queue?</p>
+          </div>
         </div>
 
         <!-- Intent vs. translation: the same three conditions, as the marketer says them and as the SQL they had to wait for -->
@@ -200,8 +196,10 @@
       <div class="sg-ticket">
         <p class="sg-ticket__ghost" aria-hidden="true">Another request?</p>
         <div class="sg-ticket__card">
-          <p class="sg-ticket__to">To: Data team</p>
-          <p class="sg-ticket__text">Every new audience meant a request to the data team.</p>
+          <div class="sg-ticket__paper">
+            <p class="sg-ticket__to">To: Data team</p>
+            <p class="sg-ticket__text">Every new audience meant a request to the data team.</p>
+          </div>
         </div>
       </div>
 
@@ -262,11 +260,11 @@
         <h2 class="cs-h2">I started with the request itself, not with screens</h2>
         <p class="cs-p">I followed one everyday request, &#8220;users who added a shirt to their cart in the last 30 days&#8221;, from the marketer&#8217;s words down to the logic underneath.</p>
       </div>
-        <!-- Each move: a short line, then its visual, stacked vertically -->
+        <!-- Each move: a numbered heading and short line, then its visual -->
         <div class="zz">
           <div class="zz__row">
             <div class="zz__text">
-              <p class="gr-phase__k gr-phase__k--intent"><span class="gr-phase__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Capture the intent</p>
+              <h3 class="zz__k"><span class="zz__n">1)</span>Capture the intent</h3>
               <p class="zz__p">A marketer describes the audience in <b>plain words</b>, the way they would ask a colleague.</p>
             </div>
             <img class="zz__img" src="assets/seg/gr-intent.png" width="840" height="212" loading="lazy" alt="A marketer describes the audience in everyday language: Find users who added shirt to their cart in the last 30 days." />
@@ -274,23 +272,25 @@
 
           <div class="zz__row">
             <div class="zz__text">
-              <p class="gr-phase__k gr-phase__k--logic"><span class="gr-phase__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></span>Decode the logic</p>
-              <p class="zz__p">Written as <b>SQL</b>, the same request turns into syntax only the data team can read&#8230;</p>
+              <h3 class="zz__k"><span class="zz__n">2)</span>Decode the logic</h3>
+              <p class="zz__p"><b>SQL</b> helped me understand the logic underneath the request. The <b>Azure query editor</b> helped me understand how those same conditions are structured in an interface, as rows of fields, operators and values.</p>
             </div>
-            <img class="zz__img" src="assets/seg/gr-sql.png" width="570" height="280" loading="lazy" alt="The request as a SQL query: select user_id from events where event_name is add_to_cart, product category is Shirts, gender is Male, and event time is within the last 30 days." />
-          </div>
-
-          <div class="zz__row zz__row--late">
-            <div class="zz__text">
-              <p class="zz__p">&#8230;and in an existing <b>query editor</b>, it becomes rows of fields, operators and values. Setting the two side by side showed what the interface could simplify without weakening the logic.</p>
+            <div class="zz__pair">
+              <figure>
+                <img src="assets/seg/gr-sql.png" width="570" height="280" loading="lazy" alt="The request as a SQL query: select user_id from events where event_name is add_to_cart, product category is Shirts, gender is Male, and event time is within the last 30 days." />
+                <figcaption>SQL: the underlying logic</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/seg/gr-azure.png" width="568" height="455" loading="lazy" alt="The Azure query editor: rows of And/Or, field, operator and value dropdowns for top-level and linked work items." />
+                <figcaption>Azure query editor: conditions in an interface</figcaption>
+              </figure>
             </div>
-            <img class="zz__img" src="assets/seg/gr-azure.png" width="568" height="455" loading="lazy" alt="The Azure query editor: rows of And/Or, field, operator and value dropdowns for top-level and linked work items." />
           </div>
 
           <div class="zz__row">
             <div class="zz__text">
-              <p class="gr-phase__k gr-phase__k--grammar"><span class="gr-phase__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Find the building blocks</p>
-              <p class="zz__p">Across scenarios, the same four ideas kept repeating: <b>what a user did, who they are, how a rule is checked and when</b>. These became the building blocks.</p>
+              <h3 class="zz__k"><span class="zz__n">3)</span>Find the building blocks</h3>
+              <p class="zz__p">Across scenarios, the same four ideas kept repeating: <b>what a user did, who they are, how a rule is checked and when</b>. These building blocks defined how that logic should translate into the product.</p>
             </div>
             <img class="zz__img" src="assets/seg/gr-chips.png" width="780" height="240" loading="lazy" alt="Four building blocks: Event, User attributes, Conditions and Time range." />
           </div>
@@ -313,7 +313,7 @@
           </div>
         </div>
 
-      <p class="sg-process__next">One question was left: how should all of this sit on a single screen?</p>
+      <p class="sg-process__next">With the underlying structure defined, I focused on making each condition easy to discover, configure and understand.</p>
     </section>
 
     <!-- ============ 04 EXPLORATIONS ============ -->
@@ -322,7 +322,10 @@
         <p class="cs-label">Explorations</p>
         <h2 class="cs-h2">Finding a layout that keeps complex queries easy to scan</h2>
       </div>
-      <img class="sg-fig" src="assets/seg/iterations.png" width="1120" height="815" loading="lazy" alt="Four explorations. A rigid matrix with chips and steppers felt intimidating. Oversized dropdowns created noise and lacked hierarchy. Background variations and dividers separated events from filters. The winner: branch connectors link filters to their parent event, with compact inputs and progressive disclosure." />
+      <div class="sg-winfig">
+        <img class="sg-fig" src="assets/seg/iterations.png?v=2" width="1120" height="815" loading="lazy" alt="Four explorations. A rigid matrix with chips and steppers felt intimidating. Oversized dropdowns created noise and lacked hierarchy. Background variations and dividers separated events from filters. The winner: branch connectors link filters to their parent event, with compact inputs and progressive disclosure." />
+        <span class="sg-winner" aria-hidden="true">Winner</span>
+      </div>
       <div class="dc" data-component="sg-decision">
         <span class="dc__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
         <h3 class="dc__title">Why the branch layout won over the others</h3>
@@ -337,17 +340,15 @@
     <section class="sg-sec" id="design" data-component="sg-steps">
       <!-- Chapter opener: a faded headline behind the intro, like "Another request?" -->
       <div class="sg-finale">
-        <p class="sg-finale__ghost" aria-hidden="true">No request needed</p>
-        <p class="cs-label">The final design</p>
-        <h2 class="cs-h2">Watch a marketer build a segment, start to finish</h2>
+        <p class="sg-finale__ghost" aria-hidden="true">No SQL. No waiting.</p>
+        <h2 class="sg-finale__title">Watch a marketer build a segment from start to end</h2>
       </div>
 
       <div class="sg-step">
         <div class="sg-head www__text sg-www">
           <span class="hand hand--find" role="img" aria-label="Find"></span>
-          <h3 class="www__label sg-step__label">A. Select the right data</h3>
+          <h3 class="zz__k sg-step__label"><span class="zz__n">A)</span>Select the right data</h3>
           <p class="cs-p sg-step__p">Browse events, explore user attributes or search across both.</p>
-          <p class="sg-goal"><span>Goal</span>No-code creation</p>
         </div>
         <figure class="an-fig an-fig--main an-fig--focus">
           <div class="an-fig__wrap">
@@ -368,9 +369,8 @@
       <div class="sg-step">
         <div class="sg-head www__text sg-www">
           <span class="hand hand--build" role="img" aria-label="Build"></span>
-          <h3 class="www__label sg-step__label">B. Configure the audience logic</h3>
+          <h3 class="zz__k sg-step__label"><span class="zz__n">B)</span>Configure the audience logic</h3>
           <p class="cs-p sg-step__p">Pick the event, how often it happened and the time window, then add properties. Separate entry points for properties, rules and groups keep simple segments light while still supporting advanced logic.</p>
-          <p class="sg-goal"><span>Goal</span>Flexible segments</p>
         </div>
         <figure class="an-fig an-fig--logic">
           <div class="ui-panel"><div class="ui-panel__app"><img src="assets/seg/fd-logic-card.png?v=2" width="768" height="317" loading="lazy" alt="The segment builder with one rule in credit_card_project: Click now happened more than 1 times within the last 30 days, where browser is Chrome or Safari, operating system is Linux and location is not Mobile, with 10,345 qualified users and 1,200 qualified events." /></div></div>
@@ -391,9 +391,8 @@
       <div class="sg-step">
         <div class="sg-head www__text sg-www">
           <span class="hand hand--scan" role="img" aria-label="Scan"></span>
-          <h3 class="www__label sg-step__label">C. Review the query</h3>
+          <h3 class="zz__k sg-step__label"><span class="zz__n">C)</span>Review the query</h3>
           <p class="cs-p sg-step__p">Finished rules collapse into plain sentences. Indentation and AND labels keep the structure easy to scan, with edit and delete on every rule.</p>
-          <p class="sg-goal"><span>Goal</span>Readable queries</p>
         </div>
         <div class="ui-panel ui-panel--review" role="img" aria-label="The segment builder in summary view: Click now happened more than 2 times between 18 and 24 Dec 2025, with operating system, browser and location filters joined by AND, with edit and delete buttons; and Membership status is Active, tagged Attribute."><div class="ui-panel__app">
           <img src="assets/seg/fd-review-card.png" width="768" height="322" loading="lazy" alt="" />
@@ -406,9 +405,8 @@
       <div class="sg-step">
         <div class="sg-head www__text sg-www">
           <span class="hand hand--check" role="img" aria-label="Check"></span>
-          <h3 class="www__label sg-step__label">D. Know who qualifies, as you build</h3>
+          <h3 class="zz__k sg-step__label"><span class="zz__n">D)</span>Know who qualifies, as you build</h3>
           <p class="cs-p sg-step__p">Every condition updates the matching users right below the query, so marketers can check their logic and feel confident before creating the segment.</p>
-          <p class="sg-goal"><span>Goal</span>Query validation</p>
         </div>
         <figure class="an-fig an-fig--logic">
           <div class="ui-panel ui-panel--review" role="img" aria-label="The finished segment in summary view: Click now happened more than 2 times between 18 and 24 Dec 2025 with operating system, browser and location filters, and Membership status is Active, with 10,345 qualified users and 1,200 qualified events. Below it, a table showing 100 of 1,200 recent records lists each matching user with their event, attribute and date."><div class="ui-panel__app">
@@ -480,7 +478,7 @@
     <p class="footer__big" aria-hidden="true">Think.Simplify.Design.</p>
   </footer>
 
-  <script src="case-study.js?v=18"></script>
+  <script src="case-study.js?v=19"></script>
   <script src="seg-hero.js?v=2"></script>
 </body>
 </html>

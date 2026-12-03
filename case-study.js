@@ -159,52 +159,6 @@ if (flow) {
   }, { threshold: 0.5 }).observe(flow);
 }
 
-/* ---------- Segmentation: sticky chapter list ----------
-   Appears once the reader passes the hero and highlights the chapter in view. */
-const toc = document.querySelector('[data-component="sg-toc"]');
-if (toc) {
-  const links = [...toc.querySelectorAll('a')];
-  const chapters = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const hero = document.querySelector('[data-component="cs-hero"]');
-  const roomy = window.matchMedia('(min-width: 1300px)');
-  const setActive = (id) => links.forEach((a) => {
-    const on = a.getAttribute('href') === `#${id}`;
-    a.classList.toggle('is-active', on);
-    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-  });
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  chapters.forEach((c) => io.observe(c));
-  const footer = document.querySelector('[data-component="footer"]');
-  /* Past the hero, and gone again once the footer reaches the rail */
-  const showToc = () => toc.classList.toggle('is-visible', roomy.matches && hero.getBoundingClientRect().bottom < 0
-    && (!footer || footer.getBoundingClientRect().top > toc.querySelector('ol').getBoundingClientRect().bottom + 24));
-  showToc();
-  window.addEventListener('scroll', showToc, { passive: true });
-  roomy.addEventListener('change', showToc);
-
-  /* Names show by default. While the rail would sit on top of a visual or an annotation, fold back to numbers only. */
-  const list = toc.querySelector('ol');
-  const names = [...toc.querySelectorAll('em')];
-  const solids = [...document.querySelectorAll('main img, main figcaption p, .sg-ticket__card, .sg-wrap, .sg-gap > div, .ds__frame, .cs-next .cs-label, .cs-next .case')]
-    .filter((el) => !toc.contains(el));
-  const fit = () => {
-    const box = list.getBoundingClientRect();
-    const right = Math.max(...names.map((n) => n.getBoundingClientRect().right));
-    const covered = solids.some((el) => {
-      const r = el.getBoundingClientRect();
-      if (!r.width || r.bottom < box.top - 8 || r.top > box.bottom + 8) return false;
-      return Math.min(r.right, right) - Math.max(r.left, box.left) > 16;
-    });
-    toc.classList.toggle('is-compact', covered);
-  };
-  fit();
-  window.addEventListener('scroll', fit, { passive: true });
-  window.addEventListener('resize', fit);
-  window.addEventListener('load', fit);
-}
-
 /* ---------- Segmentation: rewind line ----------
    As the track crosses the middle of the screen the line fills, and the word rolls Screens → SQL → Request.
    Reduced motion shows the finished state. */

@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=43" />
-  <link rel="stylesheet" href="case-study.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="case-study.css?v=58" />
 </head>
 <body class="cs">
   <!--
@@ -33,9 +33,9 @@
         <h1 class="cs-hero__title">Redesigning a campaign creation journey</h1>
         <p class="cs-hero__sub">Helo.ai helps businesses send marketing messages over SMS, WhatsApp and RCS. I redesigned how they set up a campaign, turning 6 screens into 3 simple decisions.</p>
         <dl class="cs-meta">
-          <div><dt>Role</dt><dd>Product designer</dd></div>
-          <div><dt>Skills</dt><dd>Product design, conceptualisation, User experience, Research</dd></div>
-          <div><dt>Timeline</dt><dd>3 Weeks</dd></div>
+          <div><dt>Role</dt><dd>Product designer, end-to-end</dd></div>
+          <div><dt>Team</dt><dd>Solo designer, 1 product manager, 4 engineers</dd></div>
+          <div><dt>Duration</dt><dd>3 weeks</dd></div>
         </dl>
       </div>
     </div>
@@ -156,7 +156,7 @@
     <!-- ============ STARTING WITH INTENT ============ -->
     <section class="cs-intent" data-component="cs-intent">
       <div class="cs-block">
-        <p class="cs-label cs-label--lg">Starting with intent</p>
+        <p class="cs-label">Starting with intent</p>
         <h2 class="cs-h2">Turning the entry point into an adoption moment</h2>
         <p class="cs-p">The campaign entry point became more than a way to start a campaign. We used it to nudge users towards multi-channel campaigns and surface AI-powered scheduling early, helping them make better decisions before getting into configuration.</p>
       </div>
@@ -207,6 +207,11 @@
 
     <!-- ============ WHO / WHAT / WHEN ============ -->
     <section class="cs-www" data-component="cs-who-what-when">
+      <!-- Chapter opener for the design walkthrough, same as the segmentation case study -->
+      <div class="sg-finale">
+        <p class="sg-finale__ghost" aria-hidden="true">Three steps to launch</p>
+        <h2 class="sg-finale__title">Watch a marketer set up a campaign from start to end</h2>
+      </div>
       <div class="www">
         <div class="www__row www__row--who">
           <div class="www__text">
@@ -338,27 +343,11 @@
     <section class="cs-process" data-component="cs-process">
       <p class="cs-label">My process</p>
       <h2 class="cs-h2">How I used AI to move faster</h2>
-      <p class="cs-p">AI took on the groundwork, so more of my time went into the decisions. It gave me first drafts; the calls on what to keep, cut and refine were mine.</p>
-      <ul class="tools" aria-label="AI tools I used">
-        <li>Claude</li><li>ChatGPT</li><li>Figma AI</li>
+      <ul class="dc__list sg-learn ai-uses">
+        <li>I used <img class="ai-tool__mark ai-tool__mark--tile" src="assets/ai/claude.png" alt="Claude" title="Claude" /> and <img class="ai-tool__mark" src="assets/ai/chatgpt.png" alt="ChatGPT" title="ChatGPT" /> to draft each step&#8217;s copy and logic, which made <b>iterations faster</b> and let me keep only what made <b>setup simpler</b>.</li>
+        <li>In <img class="ai-tool__mark" src="assets/ai/gemini.png" alt="Google AI Studio" title="Google AI Studio" /> I built <b>clickable prototypes</b> of different layouts to walk product and design managers through the <b>user flow</b>, then refined the <b>gaps they spotted</b> in each iteration.</li>
+        <li>Before handoff, I asked <img class="ai-tool__mark" src="assets/ai/chatgpt.png" alt="ChatGPT" title="ChatGPT" /> and <img class="ai-tool__mark ai-tool__mark--tile" src="assets/ai/claude.png" alt="Claude" title="Claude" /> what could go wrong, then designed the <b>warnings and fallbacks</b> for <b>edge cases</b>.</li>
       </ul>
-      <ol class="process">
-        <li class="process__card">
-          <h3 class="process__title">Research synthesis</h3>
-          <p class="process__row"><span class="process__who process__who--ai">AI</span>Grouped user feedback and notes into themes.</p>
-          <p class="process__row"><span class="process__who">Me</span>Picked the pain points that shaped the brief: too many steps and low confidence before launch.</p>
-        </li>
-        <li class="process__card">
-          <h3 class="process__title">Exploring variations</h3>
-          <p class="process__row"><span class="process__who process__who--ai">AI</span>Generated quick layout and flow alternatives for the 3-step structure.</p>
-          <p class="process__row"><span class="process__who">Me</span>Chose the one-decision-at-a-time direction and refined it over two iterations.</p>
-        </li>
-        <li class="process__card">
-          <h3 class="process__title">Edge cases &amp; prototyping</h3>
-          <p class="process__row"><span class="process__who process__who--ai">AI</span>Listed edge cases, like a channel without an approved template, and helped build interactive prototypes.</p>
-          <p class="process__row"><span class="process__who">Me</span>Designed the states that mattered: warnings, channel fallbacks and the final preview.</p>
-        </li>
-      </ol>
     </section>
 
     <!-- ============ IMPACT ============ -->
@@ -375,8 +364,8 @@
     </section>
 
     <!-- ============ UP NEXT ============ -->
-    <section class="cs-next" data-component="cs-next">
-      <p class="cs-label">Up next</p>
+    <section class="cs-next sg-next" data-component="cs-next">
+      <p class="cs-label">You&#8217;ve reached the end. Here&#8217;s another story</p>
       <article class="case" data-component="case-card">
         <a class="case__link" href="segmentation.html" aria-label="Read the case study: Designing an audience segment builder"></a>
         <div class="case__text">
@@ -397,6 +386,21 @@
       <a class="cs-back" href="index.html#work">← Back to my work</a>
     </section>
   </main>
+
+  <!-- ============ FOOTER (same as the home page, with a single mail CTA) ============ -->
+  <footer class="footer" data-component="footer">
+    <div class="footer__copy">
+      <span class="pill"><img src="assets/dot-green.svg" alt="" />Open to full time opportunities &amp; collaboration</span>
+      <h2 class="footer__title">
+        <img class="footer__brush" src="assets/brush-highlight.svg" alt="" aria-hidden="true" draggable="false" />
+        Let's design thoughtful magic together
+      </h2>
+      <div class="cta-row">
+        <a class="btn btn--dark" href="mailto:jyotikawar2@gmail.com"><img src="assets/envelope-white.svg" alt="" />Drop me a mail</a>
+      </div>
+    </div>
+    <p class="footer__big" aria-hidden="true">Think.Simplify.Design.</p>
+  </footer>
 
   <script src="case-study.js?v=7"></script>
 </body>
