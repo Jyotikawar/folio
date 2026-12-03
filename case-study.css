@@ -643,11 +643,11 @@
   outline: none;
 }
 .final__doodle .polaroid__img::after { display: none; }
-.final__doodle.is-waving .sprite--arm         { animation: arm-lift 1.8s ease-in-out; }
-.final__doodle.is-waving .sprite-layer--hand  { animation: hand-wave .45s ease-in-out 4; }
-.final__doodle.is-waving .sprite--marks       { animation: wave-marks .45s ease-in-out 4; }
-.final__doodle.is-waving .sprite--eye         { animation: eyes-squint 1.8s ease-in-out; }
-.final__doodle.is-waving .sprite--happy-eyes  { animation: eyes-happy 1.8s ease-in-out; }
+.final__doodle.is-waving .sprite--arm         { transform: rotate(-4deg); }
+.final__doodle.is-waving .sprite-layer--hand  { animation: hand-wave .45s ease-in-out infinite; }
+.final__doodle.is-waving .sprite--marks       { animation: wave-marks .45s ease-in-out infinite; }
+.final__doodle.is-waving .sprite--eye         { transform: scaleY(.15); opacity: 0; }
+.final__doodle.is-waving .sprite--happy-eyes  { opacity: 1; }
 
 /* ---------- Impact ---------- */
 .cs-impact { width: 1440px; margin: 0 auto; padding: 0 160px; }

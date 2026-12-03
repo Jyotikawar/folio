@@ -76,17 +76,14 @@ function makeDraggable(el) {
 
 document.querySelectorAll('.draggable').forEach(makeDraggable);
 
-/* ---------- Polaroid: she waves 4 times on hover/focus, then stops (no loop) ----------
-   The class stays until the wave finishes, so leaving early doesn't snap the arm back. */
+/* ---------- Polaroid: she waves while the frame is hovered (or focused) and stops when it isn't ---------- */
 const polaroid = document.querySelector('[data-component="polaroid"]');
 if (polaroid && !prefersReducedMotion) {
-  const arm = polaroid.querySelector('.sprite--arm');
-  const wave = () => { if (!polaroid.classList.contains('is-waving')) polaroid.classList.add('is-waving'); };
-  polaroid.addEventListener('pointerenter', wave);
-  polaroid.addEventListener('focus', wave);
-  arm.addEventListener('animationend', (e) => {
-    if (e.animationName === 'arm-lift') polaroid.classList.remove('is-waving');
-  });
+  const set = (on) => () => polaroid.classList.toggle('is-waving', on);
+  polaroid.addEventListener('pointerenter', set(true));
+  polaroid.addEventListener('pointerleave', set(false));
+  polaroid.addEventListener('focus', set(true));
+  polaroid.addEventListener('blur', set(false));
 }
 
 /* ---------- Toolkit folder: closed by default, opens on hover (Figma ON_HOVER → Variant2) ----------

@@ -65,15 +65,14 @@ document.querySelectorAll('[data-tabset]').forEach((set) => {
   select(active);
 });
 
-/* ---------- Doodle waves on hover (same animation as the homepage polaroid) ---------- */
+/* ---------- Doodle waves while hovered or focused, same as the homepage polaroid ---------- */
 const doodle = document.querySelector('.final__doodle');
 if (doodle && !reduceMotion) {
-  const wave = () => { if (!doodle.classList.contains('is-waving')) doodle.classList.add('is-waving'); };
-  doodle.addEventListener('pointerenter', wave);
-  doodle.addEventListener('focus', wave);
-  doodle.addEventListener('animationend', (e) => {
-    if (e.animationName === 'arm-lift') doodle.classList.remove('is-waving');
-  });
+  const set = (on) => () => doodle.classList.toggle('is-waving', on);
+  doodle.addEventListener('pointerenter', set(true));
+  doodle.addEventListener('pointerleave', set(false));
+  doodle.addEventListener('focus', set(true));
+  doodle.addEventListener('blur', set(false));
 }
 
 /* ---------- C.1 AI scheduling: the AI scheduling pill lights up the panel ---------- */
