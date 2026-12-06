@@ -11,8 +11,8 @@
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/600.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/700.css" rel="stylesheet" />
   <!-- bump ?v= after editing so browsers don't serve a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=102" />
-  <script src="main.js?v=25" defer></script>
+  <link rel="stylesheet" href="styles.css?v=103" />
+  <script src="main.js?v=26" defer></script>
 </head>
 <body>
 
@@ -34,7 +34,7 @@
       <a class="nav__link is-active" href="#home">Home</a>
       <a class="nav__link" href="#work">My work</a>
       <a class="nav__link" href="#about">About me</a>
-      <a class="nav__link" href="#resume">Resume</a>
+      <a class="nav__link" href="assets/Jyoti-Kawar-Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
 
     <!-- Polaroid "Open to work" (1416:8002) -->
@@ -195,12 +195,14 @@
           <span class="case__icon case__icon--right case__icon--green"><img src="assets/filter.png" alt="" /></span>
         </article>
 
-        <article class="case case--reverse" data-component="case-card">
-          <div class="case__shot"><img src="assets/shot-journey.png" alt="Journey builder with conditions and A/B test" /></div>
+        <!-- Smart Link redirection: case study not published yet, so the card has no link and shows "Coming soon" -->
+        <article class="case case--reverse case--soon" data-component="case-card">
+          <div class="case__shot"><img src="assets/shot-journey.png" alt="Smart Link flow builder with conditional redirects and an A/B test" /></div>
           <div class="case__text">
-            <h3>Redesigning a campaign creation journey</h3>
-            <p>Product designer crafting scalable, delightful experiences through systems thinking, strategy and visual craft.</p>
+            <h3>Turning Smart Link redirection into a visual flow</h3>
+            <p>Replacing a long form with a flow builder for conditional redirects, personalised routing and A/B tests.</p>
             <ul class="tags"><li>B2B</li><li>Marketing</li><li>Saas</li></ul>
+            <p class="case__soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Case study coming soon</p>
           </div>
           <span class="case__icon case__icon--left case__icon--purple"><img class="rot" src="assets/arrows-split.svg" alt="" /></span>
         </article>
@@ -264,7 +266,7 @@
       </h2>
       <div class="cta-row">
         <a class="btn btn--dark" href="mailto:jyotikawar2@gmail.com"><img src="assets/envelope-white.svg" alt="" />Connect with me</a>
-        <a class="btn btn--light" href="#"><img src="assets/download.svg" alt="" />Download Resume</a>
+        <a class="btn btn--light" href="assets/Jyoti-Kawar-Resume.pdf" download="Jyoti-Kawar-Resume.pdf"><img src="assets/download.svg" alt="" />Download Resume</a>
       </div>
     </div>
     <p class="footer__big" aria-hidden="true">Think.Simplify.Design.</p>

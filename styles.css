@@ -620,8 +620,25 @@ a { color: inherit; text-decoration: none; }
   color: var(--gray-2);
 }
 .case__text .tags { margin-top: 8px; } /* keeps 24px between description and tags */
-.case__text:has(.case__cta) { align-self: stretch; } /* full card height, so the button can sit at the bottom */
-.case__text:has(.case__cta) .tags { margin-bottom: 8px; } /* + 16px gap = at least 24px above the button */
+.case__text:has(.case__cta, .case__soon) { align-self: stretch; } /* full card height, so the button can sit at the bottom */
+.case__text:has(.case__cta, .case__soon) .tags { margin-bottom: 8px; } /* + 16px gap = at least 24px above the button */
+/* "Case study coming soon": sits where the button would, but reads as a status, not an action */
+.case__text .case__soon {
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 10px 16px;
+  border: 1px dashed #ced1d3;
+  border-radius: 99px;
+  background: #f7f7f8;
+  font: 600 16px/24px "Inter", var(--font-sans);
+  letter-spacing: -0.15px;
+  color: #747474; /* the tags' grey */
+}
+.case__text .case__soon svg { width: 18px; height: 18px; flex-shrink: 0; }
+.case--soon:hover { transform: none; } /* not clickable yet, so it doesn't lift like the linked cards */
 /* "View case study" secondary (light) button: pinned to the bottom of the text column so it lines up with the
    bottom of the thumbnail. Sits above the card-wide link so it gets its own focus ring and hover. */
 .case__cta {

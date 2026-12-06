@@ -197,7 +197,8 @@ if (thumb && !prefersReducedMotion) {
 
 /* ---------- Nav: highlight the section in view, add a backdrop once scrolled ---------- */
 const nav = document.querySelector('[data-component="nav"]');
-const navLinks = [...document.querySelectorAll('.nav__link')];
+// Only in-page links (#home, #work, #about) track sections; the Resume link opens the PDF
+const navLinks = [...document.querySelectorAll('.nav__link[href^="#"]')];
 const sections = navLinks
   .map((link) => document.querySelector(link.getAttribute('href')))
   .filter(Boolean);
