@@ -2,13 +2,29 @@
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Fit the 1440px Figma frame on smaller screens ---------- */
+/* ---------- Fit the 1440px Figma frame on smaller screens ----------
+   Tablets and laptops scale the whole frame. Phones get a single-column layout instead (case-study.css,
+   "Phones"): text renders at full size and each wide figure listed in FIT scales down to the column width. */
+const phone = window.matchMedia('(max-width: 767px)');
+const FIT = [
+  '.cs-compare__stage', '.rethink', '.intent', '.tabset--iter .tabset__stage', '.tabset--channel .tabset__stage',
+  '.final', '.hd', '.sg-ticket', '.sg-winfig', '.ds--compact', '.ui-panel',
+].join(',');
 const fit = () => {
-  const z = Math.min(1, document.documentElement.clientWidth / 1440);
-  document.documentElement.style.setProperty('--cs-zoom', z);
+  const isPhone = phone.matches;
+  document.documentElement.classList.toggle('cs-phone', isPhone);
+  document.documentElement.style.setProperty('--cs-zoom', isPhone ? 1 : Math.min(1, document.documentElement.clientWidth / 1440));
+  document.querySelectorAll(FIT).forEach((el) => {
+    el.style.zoom = '';
+    if (!isPhone) return;
+    const box = getComputedStyle(el.parentElement);
+    const room = el.parentElement.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight);
+    el.style.zoom = Math.min(1, room / el.offsetWidth);
+  });
 };
 fit();
 window.addEventListener('resize', fit);
+window.addEventListener('load', fit);
 
 /* ---------- Nav shadow on scroll ---------- */
 const nav = document.querySelector('[data-component="nav"]');
@@ -195,4 +211,16 @@ if (sgChat && 'IntersectionObserver' in window && !window.matchMedia('(prefers-r
   new IntersectionObserver((entries, observer) => {
     if (entries[0].isIntersecting) { sgChat.classList.add('is-in'); observer.disconnect(); }
   }, { threshold: 0.25 }).observe(sgChat.querySelector('.pchat__window'));
+}
+
+/* ---------- Phones: "best on desktop" note, dismissible for the rest of the visit ---------- */
+const deskNote = document.querySelector('[data-component="desk-note"]');
+if (deskNote) {
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('deskNote') === 'off'; } catch (e) { /* storage blocked */ }
+  if (!dismissed) deskNote.hidden = false;
+  deskNote.querySelector('button').addEventListener('click', () => {
+    deskNote.hidden = true;
+    try { sessionStorage.setItem('deskNote', 'off'); } catch (e) { /* storage blocked */ }
+  });
 }

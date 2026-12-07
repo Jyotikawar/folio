@@ -236,3 +236,15 @@ if (footer && !prefersReducedMotion) {
     { threshold: 0.4 }
   ).observe(footer);
 }
+
+/* ---------- Phones: "best on desktop" note, dismissible for the rest of the visit ---------- */
+const deskNote = document.querySelector('[data-component="desk-note"]');
+if (deskNote) {
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('deskNote') === 'off'; } catch (e) { /* storage blocked */ }
+  if (!dismissed) deskNote.hidden = false;
+  deskNote.querySelector('button').addEventListener('click', () => {
+    deskNote.hidden = true;
+    try { sessionStorage.setItem('deskNote', 'off'); } catch (e) { /* storage blocked */ }
+  });
+}
