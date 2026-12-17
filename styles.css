@@ -1138,16 +1138,14 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Footer ---------- */
 .footer {
   position: relative;
-  max-width: 1440px;
   height: 568px;
-  margin: 0 auto;
+  margin: 0; /* full bleed: runs edge to edge on every page */
   padding: 32px 32px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 100px;
   overflow: hidden;
-  border-radius: 12px;
   background: linear-gradient(to top, #fef5fb, #fff);
 }
 .footer__copy {
