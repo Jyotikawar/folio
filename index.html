@@ -11,7 +11,7 @@
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/600.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/700.css" rel="stylesheet" />
   <!-- bump ?v= after editing so browsers don't serve a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=122" />
+  <link rel="stylesheet" href="styles.css?v=123" />
   <script src="main.js?v=27" defer></script>
 </head>
 <body>
@@ -200,9 +200,10 @@
           <span class="case__icon case__icon--right case__icon--green"><img src="assets/filter.png" alt="" /></span>
         </article>
 
+        <!-- Cards alternate automatically (styles.css, .work__list .case:nth-child): odd cards put the thumbnail on the right,
+             even cards on the left, and the floating icon follows the thumbnail. Keep text before the thumbnail in the markup. -->
         <!-- Smart Link redirection: case study not published yet, so the card has no link and shows "Coming soon" -->
-        <article class="case case--reverse case--soon" data-component="case-card">
-          <div class="case__shot sl-thumb"><img src="assets/thumb/smart-link-window.png" alt="Smart Link flow builder with conditional redirects and an A/B test" /><span class="case__soon-note" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></div>
+        <article class="case case--soon" data-component="case-card">
           <div class="case__text">
             <p class="case__company">Helo.ai</p>
             <h3>Turning Smart Link redirection into a visual flow</h3>
@@ -210,6 +211,7 @@
             <ul class="tags" aria-label="What this case study covers"><li>B2B SaaS</li><li>Flow builder</li></ul>
             <span class="btn btn--light case__cta case__cta--soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span>
           </div>
+          <div class="case__shot sl-thumb"><img src="assets/thumb/smart-link-window.png" alt="Smart Link flow builder with conditional redirects and an A/B test" /><span class="case__soon-note" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></div>
           <span class="case__icon case__icon--left case__icon--purple"><img class="rot" src="assets/arrows-split.svg" alt="" /></span>
         </article>
       </div>

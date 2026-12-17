@@ -721,6 +721,13 @@ a { color: inherit; text-decoration: none; }
 .case__icon img.rot { transform: rotate(-92deg); }
 .case__icon--right { right: -33.7px; }
 .case__icon--left  { left: -9.5px; }
+/* Work list: cards alternate on their own. Odd cards: text left, thumbnail right. Even cards: thumbnail left.
+   The floating icon sits on the thumbnail's side and tilts away from the card. */
+.work__list .case:nth-child(even) { flex-direction: row-reverse; }
+.work__list .case:nth-child(even) .case__shot { margin-left: 0; margin-right: auto; }
+.work__list .case:nth-child(odd)  .case__icon { left: auto; right: -33.7px; }
+.work__list .case:nth-child(even) .case__icon { right: auto; left: -33.7px; }
+.work__list .case:nth-child(even):hover .case__icon { transform: rotate(10deg) scale(1.06); }
 .case__icon--blue   { background: #eaf2fb; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.06)); }
 .case__icon--purple { background: #f8f1fb; }
 .case__icon--green  { background: #ecf9f2; }
@@ -1288,10 +1295,11 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1240px) {
-  .case, .case--reverse { flex-direction: column; }
+  .case, .case--reverse, .work__list .case:nth-child(even) { flex-direction: column; }
   .case--reverse .case__text { order: -1; }
   .case__text, .case__shot { width: 100%; height: auto; margin: 0; }
-  .case__icon--right { right: -12px; }
+  .case__icon--right, .work__list .case:nth-child(odd) .case__icon { right: -12px; }
+  .work__list .case:nth-child(even) .case__icon { left: -12px; }
   .about__row { flex-direction: column; align-items: center; gap: 32px; }
   .about__copy { flex: none; width: 100%; }
   .photo--back, .about__tape, .about__doodle, .socials { display: none; }
