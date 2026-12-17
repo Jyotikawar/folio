@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=47" />
-  <link rel="stylesheet" href="case-study.css?v=60" />
+  <link rel="stylesheet" href="styles.css?v=64" />
+  <link rel="stylesheet" href="case-study.css?v=78" />
 </head>
 <body class="cs">
   <!--
@@ -355,12 +355,16 @@
       <p class="cs-label">Impact</p>
       <h2 class="cs-h2">What changed</h2>
       <ul class="metrics">
-        <li class="metric"><p class="metric__value"><span class="metric__arrow">↑</span> 50%</p><p class="metric__label">Campaign completion rate</p></li>
-        <li class="metric"><p class="metric__value"><span class="metric__arrow">↑</span> 30%</p><p class="metric__label">Multi-channel campaign adoption</p></li>
-        <li class="metric"><p class="metric__value"><span class="metric__arrow">↓</span> XX%</p><p class="metric__label">Drop-off during campaign creation</p></li>
-        <li class="metric"><p class="metric__value"><span class="metric__arrow">↓</span> 40%</p><p class="metric__label">Time to set up a campaign</p></li>
+        <li class="metric"><p class="metric__value"><span class="metric__arrow">↓</span> 60%</p><p class="metric__label">Time to complete campaign creation</p></li>
+        <li class="metric"><p class="metric__value">4 out of 5</p><p class="metric__label">Marketers launched a multi-channel campaign without help in testing</p></li>
+        <li class="metric"><p class="metric__value"><span class="metric__arrow">↓</span> ~30%</p><p class="metric__label">Projected drop in support tickets about campaign setup</p></li>
       </ul>
-      <p class="cs-impact__end">The redesign shifted campaign creation from a configuration-heavy experience to a more guided, decision-focused journey—while making multi-channel and AI-assisted workflows easier to adopt.</p>
+      <p class="cs-impact__end">The redesign shifted campaign creation from a configuration-heavy experience to a more guided, decision-focused journey, while making multi-channel campaigns easier to adopt.</p>
+    </section>
+
+    <!-- ============ THANK YOU: "Thank you :)" in Figma Hand (assets/hand/thank-you.svg) ============ -->
+    <section class="cs-thanks" data-component="cs-thanks">
+      <img class="cs-thanks__word" src="assets/hand/thank-you.svg" width="500" height="78" alt="Thank you :)" />
     </section>
 
     <!-- ============ UP NEXT ============ -->
@@ -369,9 +373,10 @@
       <article class="case" data-component="case-card">
         <a class="case__link" href="segmentation.html" aria-label="Read the case study: Designing an audience segment builder"></a>
         <div class="case__text">
+          <p class="case__company">Helo.ai</p>
           <h3>Designing an audience segment builder</h3>
           <p>Turning complex audience rules into a query that reads like a sentence: events, conditions and AND/OR groups in one clear view.</p>
-          <ul class="tags"><li>B2B</li><li>Marketing</li><li>Saas</li></ul>
+          <ul class="tags" aria-label="What this case study covers"><li>No-code</li><li>0&#8594;1</li><li>B2B</li><li>SaaS</li></ul>
         </div>
         <!-- Banner: the segment query builder (Figma 1370:8650 source image) with its plain-English reading on a note -->
         <div class="case__shot seg-thumb" role="img" aria-label="Audience segment builder: users who clicked 'Click now' 2+ times, on Windows, Chrome or Safari, in Mumbai, combined with a second group using AND or OR">
@@ -402,6 +407,13 @@
     <p class="footer__big" aria-hidden="true">Think.Simplify.Design.</p>
   </footer>
 
-  <script src="case-study.js?v=10"></script>
+  <!-- Phones only: a gentle note that the portfolio is designed for larger screens -->
+  <aside class="desk-note" data-component="desk-note" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    <p>For the best experience, view this portfolio on a desktop.</p>
+    <button class="desk-note__close" type="button" aria-label="Dismiss">&times;</button>
+  </aside>
+
+  <script src="case-study.js?v=16"></script>
 </body>
 </html>

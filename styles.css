@@ -604,7 +604,7 @@ a { color: inherit; text-decoration: none; }
 .case__text {
   display: flex;
   flex-direction: column;
-  gap: 16px; /* heading → description */
+  gap: 12px; /* heading → description; the steps below widen as the content moves from reading to acting */
   width: 471px;
   flex-shrink: 0;
 }
@@ -615,29 +615,16 @@ a { color: inherit; text-decoration: none; }
   line-height: 36px;
 }
 .case__text p {
-  font-size: 18px;
-  line-height: normal;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--gray-2);
 }
-.case__text .tags { margin-top: 8px; } /* keeps 24px between description and tags */
-.case__text:has(.case__cta, .case__soon) { align-self: stretch; } /* full card height, so the button can sit at the bottom */
-.case__text:has(.case__cta, .case__soon) .tags { margin-bottom: 8px; } /* + 16px gap = at least 24px above the button */
-/* "Case study coming soon": sits where the button would, but reads as a status, not an action */
-.case__text .case__soon {
-  align-self: flex-start;
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px 10px 16px;
-  border: 1px dashed #ced1d3;
-  border-radius: 99px;
-  background: #f7f7f8;
-  font: 600 16px/24px "Inter", var(--font-sans);
-  letter-spacing: -0.15px;
-  color: #747474; /* the tags' grey */
-}
-.case__text .case__soon svg { width: 18px; height: 18px; flex-shrink: 0; }
+/* Company eyebrow above the card title, styled like the case studies' section labels */
+.case__text .case__company { margin-bottom: -4px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #1578e0; }
+/* Card text rhythm: label → title 8px, title → description 12px, description → tags 16px, tags → button 32px+ */
+.case__text .tags { margin-top: 4px; }
+.case__text:has(.case__cta) { align-self: stretch; } /* full card height, so the button can sit at the bottom */
+.case__text:has(.case__cta) .tags { margin-bottom: 20px; } /* + 12px gap = at least 32px above the button */
 .case--soon:hover { transform: none; } /* not clickable yet, so it doesn't lift like the linked cards */
 /* "View case study" secondary (light) button: pinned to the bottom of the text column so it lines up with the
    bottom of the thumbnail. Sits above the card-wide link so it gets its own focus ring and hover. */
@@ -645,7 +632,7 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   z-index: 4;
   align-self: flex-start;
-  margin-top: auto; /* push to the bottom; at least 24px below the tags (see .tags margin) */
+  margin-top: auto; /* push to the bottom; at least 32px below the tags (see .tags margin) */
   gap: 8px;
   padding: 10px 18px 10px 20px;
   transition: box-shadow .2s var(--ease-out), background-color .2s var(--ease-out);
@@ -653,7 +640,25 @@ a { color: inherit; text-decoration: none; }
 .case__cta svg { width: 18px; height: 18px; }
 .case:hover .case__cta { background: #f6f6f7; border-color: #b9bdc0; }
 .case__cta:focus-visible { outline: 2px solid #3186df; outline-offset: 3px; }
-.tags { display: flex; gap: 8px; list-style: none; }
+/* Not published yet: a "Coming soon" status in the button's spot, and a note that drops onto the thumbnail on hover */
+.btn.case__cta--soon { gap: 8px; padding: 10px 18px 10px 16px; border-style: dashed; background: #f7f7f8; color: #747474; cursor: default; }
+.btn.case__cta--soon:hover, .case:hover .case__cta--soon { background: #f7f7f8; border-color: #ced1d3; box-shadow: none; }
+.case--soon .case__shot { position: relative; }
+.case--soon .case__shot::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .55); opacity: 0; transition: opacity .3s var(--ease-out); }
+.case__soon-note {
+  position: absolute; left: 50%; top: 50%; z-index: 1;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  background: #fff3c4;
+  box-shadow: 0 10px 22px -10px rgba(20, 24, 27, .4);
+  font: 600 16px/1.2 var(--font-sans); color: #5a4200;
+  opacity: 0; transform: translate(-50%, calc(-50% + 12px)) rotate(-4deg) scale(.92);
+  transition: opacity .3s var(--ease-out), transform .45s var(--ease-spring);
+}
+.case__soon-note svg { width: 18px; height: 18px; }
+.case--soon:hover .case__shot::after, .case--soon:hover .case__soon-note { opacity: 1; }
+.case--soon:hover .case__soon-note { transform: translate(-50%, -50%) rotate(-4deg); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
 .tags li {
   padding: 2px 12px;
   border: 1px solid #d9d9d9;
@@ -679,6 +684,24 @@ a { color: inherit; text-decoration: none; }
 }
 .case:hover .case__shot img { transform: scale(1.03); }
 .case--reverse .case__shot { margin-left: 0; }
+
+/* Smart Link thumbnail: the flow builder window on the same diagonal wash as the other two cards, in purple */
+.sl-thumb {
+  position: relative;
+  aspect-ratio: 600 / 334;
+  background: linear-gradient(155deg, #fff 0%, #f3eaf8 50%, #d2b2e4 100%);
+}
+.case__shot.sl-thumb img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 76.5%; /* 459 of 600 */
+  height: auto;
+  object-fit: fill;
+  border-top-right-radius: 1.5% 2.8%;
+  box-shadow: 0 14px 30px -14px rgba(20, 24, 27, .35);
+  transform-origin: left bottom;
+}
 
 .case__icon {
   position: absolute;
@@ -1243,6 +1266,26 @@ a { color: inherit; text-decoration: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+.hero__pair { display: contents; }
+
+/* "Best on desktop" note: phones only, pinned to the bottom, dismissible */
+.desk-note { display: none; }
+@media (max-width: 767px) {
+  .desk-note:not([hidden]) {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 8px 10px 14px;
+    border: 1px solid #e5e5e5; border-radius: 14px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 10px 30px -12px rgba(20, 24, 27, .35);
+    animation: desk-note-in .45s var(--ease-out) .6s both;
+  }
+  .desk-note svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--purple); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .desk-note p { flex: 1; font-size: 13px; line-height: 18px; color: var(--text); }
+  .desk-note__close { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f2f2f3; font-size: 20px; line-height: 1; color: var(--gray-2); cursor: pointer; }
+}
+@keyframes desk-note-in { from { opacity: 0; transform: translateY(16px); } }
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1240px) {
   .case, .case--reverse { flex-direction: column; }
@@ -1250,6 +1293,7 @@ a { color: inherit; text-decoration: none; }
   .case__text, .case__shot { width: 100%; height: auto; margin: 0; }
   .case__icon--right { right: -12px; }
   .about__row { flex-direction: column; align-items: center; gap: 32px; }
+  .about__copy { flex: none; width: 100%; }
   .photo--back, .about__tape, .about__doodle, .socials { display: none; }
   .footer__big { font-size: 8vw; }
 }
@@ -1269,6 +1313,27 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 640px) {
   .nav__link { padding: 8px 10px; font-size: 13px; }
+  /* Hero: polaroid + sticky note above the name, toolkit + developer card below, each pair side by side */
+  .hero { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px; row-gap: 32px; padding-bottom: 48px; }
+  .polaroid { order: 1; zoom: .66; }
+  .sticky { order: 2; zoom: .72; }
+  .hero__name { order: 3; width: 100%; display: flex; justify-content: center; }
+  .hero__tagline { order: 4; width: 100%; font-size: 18px; text-align: center; }
+  .hero__pair { display: flex; order: 5; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+  .toolkit { zoom: .62; }
+  .dev-card { zoom: .55; }
+  .work__list { margin-top: 48px; gap: 56px; }
+  .case { padding: 16px; gap: 20px; border-radius: 20px; }
+  .case__text h3 { font-size: 26px; line-height: 32px; }
+  .case__icon { width: 64px; height: 64px; }
+  .case__icon img { width: 30px; height: 30px; }
+  .about { padding: 72px 0; }
+  .about__card { padding: 20px; }
+  .about__copy h3 { font-size: 26px; line-height: 32px; }
+  .about__copy p { font-size: 16px; line-height: 26px; }
+  .footer__copy { width: 100%; }
+  .pill { padding: 6px 12px; font-size: 12px; }
+  .about__star { display: none; } /* sits on the heading at this width */
   .footer { height: auto; gap: 48px; padding: 48px 16px 0; }
   .footer__title { font-size: 40px; line-height: 44px; }
   .footer__brush { display: none; } /* placed for the 54px desktop headline */

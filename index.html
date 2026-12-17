@@ -11,8 +11,8 @@
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/600.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/700.css" rel="stylesheet" />
   <!-- bump ?v= after editing so browsers don't serve a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=104" />
-  <script src="main.js?v=26" defer></script>
+  <link rel="stylesheet" href="styles.css?v=122" />
+  <script src="main.js?v=27" defer></script>
 </head>
 <body>
 
@@ -81,6 +81,8 @@
       <span class="badge badge--sticky" aria-hidden="true"><img src="assets/suitcase.png" alt="" draggable="false" /></span>
     </div>
 
+    <!-- Toolkit + developer card: no box on desktop (display: contents); side by side on phones -->
+    <div class="hero__pair">
     <!-- Design toolkit folder — component set 1416:8044.
          Default (1416:8043) = closed; hover → Variant2 (1416:8045) = open, Smart Animate 300ms ease-out. -->
     <div class="toolkit draggable" data-component="toolkit" tabindex="0" role="button" aria-expanded="false" aria-label="My design toolkit: GitHub, Figma, Claude, Framer, Notion, Jira">
@@ -114,6 +116,7 @@
         <p class="c-ok"><span class="c-muted">⚡</span> Build success: <b>200 OK</b></p>
       </div>
     </div>
+    </div>
   </header>
 
   <main>
@@ -127,9 +130,10 @@
         <article class="case" data-component="case-card">
           <a class="case__link" href="campaign-creation.html" tabindex="-1" aria-hidden="true"></a>
           <div class="case__text">
+            <p class="case__company">Helo.ai</p>
             <h3>Redesigning a campaign creation journey</h3>
             <p>Product designer crafting scalable, delightful experiences through systems thinking, strategy and visual craft.</p>
-            <ul class="tags"><li>B2B</li><li>Marketing</li><li>Saas</li></ul>
+            <ul class="tags" aria-label="What this case study covers"><li>Marketing</li><li>Redesign</li><li>B2B</li><li>SaaS</li></ul>
             <a class="btn btn--light case__cta" href="campaign-creation.html" aria-label="View case study: Redesigning a campaign creation journey">View case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <!-- Thumbnail: the old 6-step setup (831:18147) collapsing into the new 3-step flow, ending on the
@@ -179,9 +183,10 @@
         <article class="case" data-component="case-card">
           <a class="case__link" href="segmentation.html" tabindex="-1" aria-hidden="true"></a>
           <div class="case__text">
+            <p class="case__company">Helo.ai</p>
             <h3>Designing an audience segment builder</h3>
             <p>Turning complex audience rules into a query that reads like a sentence: events, conditions and AND/OR groups in one clear view.</p>
-            <ul class="tags"><li>B2B</li><li>Marketing</li><li>Saas</li></ul>
+            <ul class="tags" aria-label="What this case study covers"><li>No-code</li><li>0&#8594;1</li><li>B2B</li><li>SaaS</li></ul>
             <a class="btn btn--light case__cta" href="segmentation.html" aria-label="View case study: Designing an audience segment builder">View case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <!-- Banner: the segment query builder (Figma 1370:8650 source image) with its plain-English reading on a note -->
@@ -197,12 +202,13 @@
 
         <!-- Smart Link redirection: case study not published yet, so the card has no link and shows "Coming soon" -->
         <article class="case case--reverse case--soon" data-component="case-card">
-          <div class="case__shot"><img src="assets/shot-journey.png" alt="Smart Link flow builder with conditional redirects and an A/B test" /></div>
+          <div class="case__shot sl-thumb"><img src="assets/thumb/smart-link-window.png" alt="Smart Link flow builder with conditional redirects and an A/B test" /><span class="case__soon-note" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></div>
           <div class="case__text">
+            <p class="case__company">Helo.ai</p>
             <h3>Turning Smart Link redirection into a visual flow</h3>
             <p>Replacing a long form with a flow builder for conditional redirects, personalised routing and A/B tests.</p>
-            <ul class="tags"><li>B2B</li><li>Marketing</li><li>Saas</li></ul>
-            <p class="case__soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Case study coming soon</p>
+            <ul class="tags" aria-label="What this case study covers"><li>B2B SaaS</li><li>Flow builder</li></ul>
+            <span class="btn btn--light case__cta case__cta--soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span>
           </div>
           <span class="case__icon case__icon--left case__icon--purple"><img class="rot" src="assets/arrows-split.svg" alt="" /></span>
         </article>
@@ -272,5 +278,11 @@
     <p class="footer__big" aria-hidden="true">Think.Simplify.Design.</p>
   </footer>
 
+  <!-- Phones only: a gentle note that the portfolio is designed for larger screens -->
+  <aside class="desk-note" data-component="desk-note" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    <p>For the best experience, view this portfolio on a desktop.</p>
+    <button class="desk-note__close" type="button" aria-label="Dismiss">&times;</button>
+  </aside>
 </body>
 </html>
