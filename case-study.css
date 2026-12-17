@@ -502,7 +502,8 @@
 .www__row--when .www__text { left: 0; top: 88px; width: 372px; }
 
 .video-frame { position: absolute; width: 600px; height: 345px; transition: transform .45s var(--ease-out), filter .45s var(--ease-out); }
-.video-frame img { width: 600px; height: 345px; }
+.video-frame img,
+.video-frame video { display: block; width: 600px; height: 345px; }
 .video-frame--when { border-radius: 14.53px; overflow: hidden; } /* 3x render of the Figma frame; corners clipped to its radius */
 .www__row--who  .video-frame { left: 520px; top: 60px; }
 .www__row--what .video-frame { left: 0; top: 0; }
