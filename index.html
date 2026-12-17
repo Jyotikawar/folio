@@ -11,7 +11,7 @@
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/600.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/700.css" rel="stylesheet" />
   <!-- bump ?v= after editing so browsers don't serve a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=127" />
+  <link rel="stylesheet" href="styles.css?v=135" />
   <script src="main.js?v=27" defer></script>
 </head>
 <body>
@@ -198,6 +198,27 @@
             </div>
           </div>
           <span class="case__icon case__icon--right case__icon--green"><img src="assets/filter.png" alt="" /></span>
+        </article>
+
+        <!-- External case study: opens the Medium article in a new tab -->
+        <article class="case case--external" data-component="case-card">
+          <a class="case__link" href="https://medium.com/@jyotikawar2/designing-an-end-to-end-online-consultation-booking-system-for-a-digital-skin-and-haircare-clinic-4eefb7cf4b3d" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+          <div class="case__text">
+            <p class="case__company">Clinikally</p>
+            <h3>Designing an end-to-end online consultation booking system</h3>
+            <p>Taking a skin and haircare clinic&#8217;s patients from booking a video consultation to prescribed products at their door, in one connected flow.</p>
+            <ul class="tags" aria-label="What this case study covers"><li>Healthcare</li><li>Mobile app</li><li>B2C</li></ul>
+            <a class="btn btn--light case__cta" href="https://medium.com/@jyotikawar2/designing-an-end-to-end-online-consultation-booking-system-for-a-digital-skin-and-haircare-clinic-4eefb7cf4b3d" target="_blank" rel="noopener" aria-label="Read the case study on Medium (opens in a new tab): Designing an end-to-end online consultation booking system">Read on Medium<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <!-- Thumbnail: four app screens as phones, in the article cover's structure (two staggered columns,
+               the right one running off the edge), on the same diagonal wash as the other cards -->
+          <div class="case__shot clk-thumb" role="img" aria-label="Clinikally app screens: home with an upcoming appointment, a video consultation, a cancelled appointment and a prescription">
+            <div class="clk-thumb__phone clk-thumb__phone--tl" aria-hidden="true"><img src="assets/clinikally/screen-home.jpg" alt="" draggable="false" /></div>
+            <div class="clk-thumb__phone clk-thumb__phone--bl" aria-hidden="true"><img src="assets/clinikally/screen-cancel.jpg" alt="" draggable="false" /></div>
+            <div class="clk-thumb__phone clk-thumb__phone--tr" aria-hidden="true"><img src="assets/clinikally/screen-video.jpg" alt="" draggable="false" /></div>
+            <div class="clk-thumb__phone clk-thumb__phone--br" aria-hidden="true"><img src="assets/clinikally/screen-rx.jpg" alt="" draggable="false" /></div>
+          </div>
+          <span class="case__icon case__icon--purple"><img src="assets/clinikally/icon-calendar.svg" alt="" /></span>
         </article>
 
         <!-- Cards alternate automatically (styles.css, .work__list .case:nth-child): odd cards put the thumbnail on the right,
