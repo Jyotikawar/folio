@@ -1376,15 +1376,26 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 640px) {
   .nav__link { padding: 8px 10px; font-size: 13px; }
-  /* Hero: polaroid + sticky note above the name, toolkit + developer card below, each pair side by side */
-  .hero { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px; row-gap: 32px; padding-bottom: 48px; }
-  .polaroid { order: 1; zoom: .66; }
-  .sticky { order: 2; zoom: .72; }
+  /* Hero: the polaroid and toolkit as a pair, the name and tagline, then the developer card on its own,
+     with generous space between each, over the same faded grid as desktop */
+  .hero { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 32px; row-gap: 44px; padding: 96px 16px 72px; isolation: isolate; } /* top room clears the desktop note */
+  .hero__grid {
+    display: block; z-index: -1;
+    left: 0; right: 0; top: 0; bottom: 0; width: auto; height: auto;
+    background-size: 40px 40px; background-position: center 8px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 45%, #000 45%, transparent 100%);
+            mask-image: radial-gradient(ellipse 85% 70% at 50% 45%, #000 45%, transparent 100%);
+  }
+  .hero__pair { display: contents; }
+  .sticky { display: none; } /* no room for it in the top row; Helo.ai is on the work cards */
+  .polaroid { order: 1; zoom: .62; }
+  .toolkit { order: 2; zoom: .5; }
   .hero__name { order: 3; width: 100%; display: flex; justify-content: center; }
   .hero__tagline { order: 4; width: 100%; font-size: 18px; text-align: center; }
-  .hero__pair { display: flex; order: 5; align-items: center; justify-content: center; gap: 4px; width: 100%; }
-  .toolkit { zoom: .62; }
-  .dev-card { zoom: .55; }
+  .dev-card { order: 5; zoom: 1; margin-top: 24px; } /* its badge and tilt reach above its box */
+  /* Work cards lead with the thumbnail, then the title, summary, tags and button */
+  .case__shot { order: -1; }
+  .case--reverse .case__text { order: 0; }
   .work__list { margin-top: 48px; gap: 56px; }
   .case { padding: 16px; gap: 20px; border-radius: 20px; }
   .case__text h3 { font-size: 26px; line-height: 32px; }
