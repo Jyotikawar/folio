@@ -1391,7 +1391,7 @@ a { color: inherit; text-decoration: none; }
   .polaroid { order: 1; zoom: .62; }
   .toolkit { order: 2; zoom: .5; }
   .hero__name { order: 3; width: 100%; display: flex; justify-content: center; }
-  .hero__tagline { order: 4; width: 100%; font-size: 18px; text-align: center; }
+  .hero__tagline { order: 4; width: 100%; font-size: 18px; text-align: center; margin-top: -28px; } /* 16px under the name, not the 44px row gap */
   .dev-card { order: 5; zoom: 1; margin-top: 24px; } /* its badge and tilt reach above its box */
   /* Work cards lead with the thumbnail, then the title, summary, tags and button */
   .case__shot { order: -1; }
