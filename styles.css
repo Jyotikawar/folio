@@ -1171,6 +1171,7 @@ a { color: inherit; text-decoration: none; }
   transform: rotate(5.35deg);
 }
 .socials img { width: 32px; height: 32px; }
+.about__girl { display: contents; }
 
 .about__star {
   position: absolute;
@@ -1326,14 +1327,15 @@ a { color: inherit; text-decoration: none; }
     position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
     display: flex; align-items: center; gap: 10px;
     padding: 10px 8px 10px 14px;
-    border: 1px solid #e5e5e5; border-radius: 14px;
-    background: rgba(255, 255, 255, .96);
-    box-shadow: 0 10px 30px -12px rgba(20, 24, 27, .35);
+    border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px;
+    background: rgba(20, 22, 26, .96);
+    box-shadow: 0 12px 32px -10px rgba(20, 24, 27, .55);
     animation: desk-note-in .45s var(--ease-out) .6s both;
   }
-  .desk-note svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--purple); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .desk-note p { flex: 1; font-size: 13px; line-height: 18px; color: var(--text); }
-  .desk-note__close { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f2f2f3; font-size: 20px; line-height: 1; color: var(--gray-2); cursor: pointer; }
+  .desk-note svg { flex: none; width: 22px; height: 22px; fill: none; stroke: #b9a0f5; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .desk-note p { flex: 1; font-size: 13px; line-height: 18px; color: #f4f4f5; }
+  .desk-note__close:hover, .desk-note__close:focus-visible { background: rgba(255, 255, 255, .18); }
+  .desk-note__close { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); font-size: 20px; line-height: 1; color: #fff; cursor: pointer; }
 }
 @keyframes desk-note-in { from { opacity: 0; transform: translateY(16px); } }
 
@@ -1346,7 +1348,12 @@ a { color: inherit; text-decoration: none; }
   .work__list .case:nth-child(even) .case__icon { left: -12px; }
   .about__row { flex-direction: column; align-items: center; gap: 32px; }
   .about__copy { flex: none; width: 100%; }
-  .photo--back, .about__tape, .about__doodle, .socials { display: none; }
+  .photo--back, .about__tape { display: none; }
+  /* The doodle girl and her socials card move under the photo as one piece, in the same arrangement as on desktop:
+     her head peeks up from the card's bottom edge (the negative margin cancels the card padding) */
+  .about__girl { display: block; position: relative; width: 200px; height: 130px; margin: 28px auto -32px; overflow: visible clip; }
+  .about__girl .about__doodle { left: 0; top: 12.05px; }
+  .about__girl .socials { left: 32.19px; top: 0; }
   .footer__big { font-size: 8vw; }
 }
 
@@ -1381,6 +1388,7 @@ a { color: inherit; text-decoration: none; }
   .case__icon img { width: 30px; height: 30px; }
   .about { padding: 72px 0; }
   .about__card { padding: 20px; }
+  .about__girl { margin-bottom: -20px; }
   .about__copy h3 { font-size: 26px; line-height: 32px; }
   .about__copy p { font-size: 16px; line-height: 26px; }
   .footer__copy { width: 100%; }

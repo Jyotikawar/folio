@@ -11,7 +11,7 @@
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/600.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/700.css" rel="stylesheet" />
   <!-- bump ?v= after editing so browsers don't serve a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=135" />
+  <link rel="stylesheet" href="styles.css?v=138" />
   <script src="main.js?v=27" defer></script>
 </head>
 <body>
@@ -273,11 +273,15 @@
             <img class="about__tape" src="assets/tape.png" alt="" aria-hidden="true" />
           </div>
 
+          <!-- The doodle girl holding the socials card: on desktop the wrapper is display: contents, so both keep
+               their Figma spots on the card; on smaller screens the pair moves under the photo together -->
+          <div class="about__girl">
           <img class="about__doodle" src="assets/doodle-girl.png" alt="" aria-hidden="true" />
           <div class="socials">
             <a href="https://www.linkedin.com/in/jyoti-kawar/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt="" /></a>
             <a href="mailto:jyotikawar2@gmail.com" aria-label="Email jyotikawar2@gmail.com"><img src="assets/mail.svg" alt="" /></a>
             <a href="https://www.instagram.com/_jyotikawar_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/instagram.svg" alt="" /></a>
+          </div>
           </div>
         </div>
       </div>
