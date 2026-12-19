@@ -304,7 +304,7 @@
   text-transform: uppercase;
   letter-spacing: .3px;
 }
-.pill--before { background: #f2e5e5; color: #b24040; }
+.pill--before { background: #f2e5e5; color: #b24040; border-color: #e6bcbc; }
 .pill--after  { background: #e0f5e0; color: #2e8c40; margin-top: 48px; }
 
 .flow { list-style: none; padding: 0; display: flex; align-items: flex-start; justify-content: center; }
