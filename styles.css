@@ -1400,6 +1400,8 @@ a { color: inherit; text-decoration: none; }
   .case { padding: 16px; gap: 20px; border-radius: 20px; }
   .case__text h3 { font-size: 26px; line-height: 32px; }
   .case__icon { width: 64px; height: 64px; }
+  /* The text (and its button) now sits at the bottom of each card, so the icons hang off the top corner instead */
+  .case__icon, .work__list .case:nth-child(odd) .case__icon, .work__list .case:nth-child(even) .case__icon { top: -22px; bottom: auto; left: auto; right: -10px; }
   .case__icon img { width: 30px; height: 30px; }
   .about { padding: 72px 0; }
   .about__card { padding: 20px; }
