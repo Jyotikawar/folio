@@ -1171,6 +1171,10 @@ a { color: inherit; text-decoration: none; }
   transform: rotate(5.35deg);
 }
 .socials img { width: 32px; height: 32px; }
+/* Each social gets a light pink square behind it on hover; the negative margin keeps the card the same size */
+.socials a { display: flex; padding: 5px; margin: -5px; border-radius: 8px; transition: background-color .2s var(--ease-out); }
+.socials a:hover, .socials a:focus-visible { background-color: rgba(245, 160, 213, .1); } /* same pink tint as the Open to work polaroid */
+.socials a:focus-visible { outline: 2px solid #c2afc1; outline-offset: 1px; }
 .about__girl { display: contents; }
 
 .about__star {
