@@ -84,6 +84,14 @@ if (polaroid && !prefersReducedMotion) {
   polaroid.addEventListener('pointerleave', set(false));
   polaroid.addEventListener('focus', set(true));
   polaroid.addEventListener('blur', set(false));
+
+  // Wave once as the page appears (after the loader lifts), the same animation as on hover
+  const waveOnce = () => {
+    polaroid.classList.add('is-waving');
+    setTimeout(() => { if (!polaroid.matches(':hover, :focus')) polaroid.classList.remove('is-waving'); }, 1800);
+  };
+  if (window.folioLoaded) setTimeout(waveOnce, 200);
+  else window.addEventListener('folio:loaded', () => setTimeout(waveOnce, 350), { once: true });
 }
 
 /* ---------- Toolkit folder: closed by default, opens on hover (Figma ON_HOVER → Variant2) ----------

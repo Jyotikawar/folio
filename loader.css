@@ -1,0 +1,91 @@
+/* Page loader: the hero's faded grid, the handwritten name writing itself in, a purple
+   underline that fills as the page loads, and a small code-style caption. */
+.loader {
+  --grid: rgba(184, 189, 194, 0.27);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: #fff;
+  color: #000;
+  transition: opacity .5s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+.loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid) 0.75px, transparent 0.75px),
+    linear-gradient(to bottom, var(--grid) 0.75px, transparent 0.75px);
+  background-size: 60px 60px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+.loader__name {
+  position: relative;
+  width: min(420px, 78vw);
+  aspect-ratio: 610 / 96;
+  background-color: currentColor;
+  -webkit-mask: url("assets/hand/jyoti-kawar.svg") no-repeat center / 100% 100%;
+          mask: url("assets/hand/jyoti-kawar.svg") no-repeat center / 100% 100%;
+  clip-path: inset(0 100% 0 0);
+  animation: loader-write 1.1s cubic-bezier(.65, 0, .35, 1) .15s forwards;
+}
+.loader__bar {
+  position: relative;
+  width: min(180px, 46vw);
+  height: 3px;
+  border-radius: 99px;
+  background: #efe9fb;
+  overflow: hidden;
+}
+.loader__bar span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #9b51e0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.loader__caption {
+  position: relative;
+  margin: 0;
+  font-family: "Cascadia Code", "Cascadia Mono", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  color: #828282;
+  letter-spacing: .02em;
+}
+.loader__caption b { font-weight: 400; color: #9b51e0; }
+.loader__caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: #9b51e0;
+  animation: loader-blink 1s steps(1) infinite;
+}
+
+/* Later pages in the same visit: the name is already written */
+.loader--quick .loader__name { animation: none; clip-path: none; }
+
+/* Leaving: lift away to show the page */
+.loader.is-done { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+html.is-loading, html.is-loading body { overflow: hidden; }
+
+@keyframes loader-write { to { clip-path: inset(0 0 0 0); } }
+@keyframes loader-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__name { animation: none; clip-path: none; }
+  .loader__caret { animation: none; }
+  .loader { transition: opacity .2s linear; }
+  .loader.is-done { transform: none; }
+}
