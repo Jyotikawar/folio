@@ -11,10 +11,12 @@
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/600.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@5.2.3/700.css" rel="stylesheet" />
   <!-- bump ?v= after editing so browsers don't serve a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=121" />
-  <script src="main.js?v=27" defer></script>
+  <link rel="stylesheet" href="styles.css?v=152" />
+  <link rel="stylesheet" href="loader.css?v=1" />
+  <script src="main.js?v=29" defer></script>
 </head>
 <body>
+  <script src="loader.js?v=2"></script>
 
   <!--
     HERO — Figma frame "Background Grid" (1416:7939), 1440 × 900.
@@ -200,9 +202,31 @@
           <span class="case__icon case__icon--right case__icon--green"><img src="assets/filter.png" alt="" /></span>
         </article>
 
+        <!-- External case study: opens the Medium article in a new tab -->
+        <article class="case case--external" data-component="case-card">
+          <a class="case__link" href="https://medium.com/@jyotikawar2/designing-an-end-to-end-online-consultation-booking-system-for-a-digital-skin-and-haircare-clinic-4eefb7cf4b3d" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+          <div class="case__text">
+            <p class="case__company">Clinikally</p>
+            <h3>Designing an end-to-end online consultation booking system</h3>
+            <p>Taking a skin and haircare clinic&#8217;s patients from booking a video consultation to prescribed products at their door, in one connected flow.</p>
+            <ul class="tags" aria-label="What this case study covers"><li>Healthcare</li><li>Mobile app</li><li>B2C</li></ul>
+            <a class="btn btn--light case__cta" href="https://medium.com/@jyotikawar2/designing-an-end-to-end-online-consultation-booking-system-for-a-digital-skin-and-haircare-clinic-4eefb7cf4b3d" target="_blank" rel="noopener" aria-label="Read the case study on Medium (opens in a new tab): Designing an end-to-end online consultation booking system">Read on Medium<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <!-- Thumbnail: four app screens as phones, in the article cover's structure (two staggered columns,
+               the right one running off the edge), on the same diagonal wash as the other cards -->
+          <div class="case__shot clk-thumb" role="img" aria-label="Clinikally app screens: home with an upcoming appointment, a video consultation, a cancelled appointment and a prescription">
+            <div class="clk-thumb__phone clk-thumb__phone--tl" aria-hidden="true"><img src="assets/clinikally/screen-home.jpg" alt="" draggable="false" /></div>
+            <div class="clk-thumb__phone clk-thumb__phone--bl" aria-hidden="true"><img src="assets/clinikally/screen-cancel.jpg" alt="" draggable="false" /></div>
+            <div class="clk-thumb__phone clk-thumb__phone--tr" aria-hidden="true"><img src="assets/clinikally/screen-video.jpg" alt="" draggable="false" /></div>
+            <div class="clk-thumb__phone clk-thumb__phone--br" aria-hidden="true"><img src="assets/clinikally/screen-rx.jpg" alt="" draggable="false" /></div>
+          </div>
+          <span class="case__icon case__icon--purple"><img src="assets/clinikally/icon-calendar.svg" alt="" /></span>
+        </article>
+
+        <!-- Cards alternate automatically (styles.css, .work__list .case:nth-child): odd cards put the thumbnail on the right,
+             even cards on the left, and the floating icon follows the thumbnail. Keep text before the thumbnail in the markup. -->
         <!-- Smart Link redirection: case study not published yet, so the card has no link and shows "Coming soon" -->
-        <article class="case case--reverse case--soon" data-component="case-card">
-          <div class="case__shot sl-thumb"><img src="assets/thumb/smart-link-window.png" alt="Smart Link flow builder with conditional redirects and an A/B test" /><span class="case__soon-note" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></div>
+        <article class="case case--soon" data-component="case-card">
           <div class="case__text">
             <p class="case__company">Helo.ai</p>
             <h3>Turning Smart Link redirection into a visual flow</h3>
@@ -210,6 +234,7 @@
             <ul class="tags" aria-label="What this case study covers"><li>B2B SaaS</li><li>Flow builder</li></ul>
             <span class="btn btn--light case__cta case__cta--soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span>
           </div>
+          <div class="case__shot sl-thumb"><img src="assets/thumb/smart-link-window.png" alt="Smart Link flow builder with conditional redirects and an A/B test" /><span class="case__soon-note" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></div>
           <span class="case__icon case__icon--left case__icon--purple"><img class="rot" src="assets/arrows-split.svg" alt="" /></span>
         </article>
       </div>
@@ -250,11 +275,15 @@
             <img class="about__tape" src="assets/tape.png" alt="" aria-hidden="true" />
           </div>
 
+          <!-- The doodle girl holding the socials card: on desktop the wrapper is display: contents, so both keep
+               their Figma spots on the card; on smaller screens the pair moves under the photo together -->
+          <div class="about__girl">
           <img class="about__doodle" src="assets/doodle-girl.png" alt="" aria-hidden="true" />
           <div class="socials">
             <a href="https://www.linkedin.com/in/jyoti-kawar/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt="" /></a>
             <a href="mailto:jyotikawar2@gmail.com" aria-label="Email jyotikawar2@gmail.com"><img src="assets/mail.svg" alt="" /></a>
             <a href="https://www.instagram.com/_jyotikawar_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/instagram.svg" alt="" /></a>
+          </div>
           </div>
         </div>
       </div>

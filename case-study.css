@@ -304,7 +304,7 @@
   text-transform: uppercase;
   letter-spacing: .3px;
 }
-.pill--before { background: #f2e5e5; color: #b24040; }
+.pill--before { background: #f2e5e5; color: #b24040; border-color: #e6bcbc; }
 .pill--after  { background: #e0f5e0; color: #2e8c40; margin-top: 48px; }
 
 .flow { list-style: none; padding: 0; display: flex; align-items: flex-start; justify-content: center; }
@@ -502,7 +502,8 @@
 .www__row--when .www__text { left: 0; top: 88px; width: 372px; }
 
 .video-frame { position: absolute; width: 600px; height: 345px; transition: transform .45s var(--ease-out), filter .45s var(--ease-out); }
-.video-frame img { width: 600px; height: 345px; }
+.video-frame img,
+.video-frame video { display: block; width: 600px; height: 345px; }
 .video-frame--when { border-radius: 14.53px; overflow: hidden; } /* 3x render of the Figma frame; corners clipped to its radius */
 .www__row--who  .video-frame { left: 520px; top: 60px; }
 .www__row--what .video-frame { left: 0; top: 0; }

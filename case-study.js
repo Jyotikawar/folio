@@ -26,6 +26,27 @@ fit();
 window.addEventListener('resize', fit);
 window.addEventListener('load', fit);
 
+/* ---------- Who / What / When flow clips ----------
+   Each clip waits on its first frame until it scrolls into view, then plays from the start.
+   It pauses when it leaves the screen and restarts from the beginning the next time it comes back.
+   With reduced motion it stays on its first frame. */
+const flowClips = document.querySelectorAll('.video-frame video');
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const fromStart = new WeakSet(flowClips); // clips that should rewind before they next play
+  const io = new IntersectionObserver(entries => entries.forEach(({ target: v, intersectionRatio: r }) => {
+    if (r >= 0.5) {
+      if (fromStart.has(v)) { fromStart.delete(v); if (v.currentTime > 0) v.currentTime = 0; }
+      if (v.paused) v.play().catch(() => {});
+    } else if (r < 0.15) {
+      v.pause();
+      if (r === 0) fromStart.add(v); // fully off screen: start over next time
+    }
+  }), { threshold: [0, 0.15, 0.5, 1] });
+  flowClips.forEach(v => io.observe(v));
+} else if (!reduceMotion) {
+  flowClips.forEach(v => v.play().catch(() => {}));
+}
+
 /* ---------- Nav shadow on scroll ---------- */
 const nav = document.querySelector('[data-component="nav"]');
 const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);

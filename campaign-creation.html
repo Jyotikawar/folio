@@ -8,10 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=63" />
-  <link rel="stylesheet" href="case-study.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=152" />
+  <link rel="stylesheet" href="loader.css?v=1" />
+  <link rel="stylesheet" href="case-study.css?v=269" />
 </head>
 <body class="cs">
+  <script src="loader.js?v=2"></script>
   <!--
     Case study — Figma "Campaign creation" (831:17538), 1440 × 9797.
     Each section below follows one frame of the design, top to bottom.
@@ -219,11 +221,11 @@
             <h3 class="www__label">A. Add Audience</h3>
             <p class="cs-p cs-p--lg">Upload user segments, select targeted lists, or run quick test campaigns on sample devices - establishing your audience foundation before setting up content.</p>
           </div>
-          <figure class="video-frame"><img src="assets/case/who-still.png" width="600" height="345" alt="Adding an audience: upload file, select segment or test devices" /></figure>
+          <figure class="video-frame"><video src="assets/case/video/who.mp4?v=3" poster="assets/case/video/who-poster.png?v=3" width="600" height="345" muted loop playsinline preload="auto" aria-label="Adding an audience: upload a file, then pick a segment"></video></figure>
         </div>
 
         <div class="www__row www__row--what">
-          <figure class="video-frame"><img src="assets/case/what-still.png" width="600" height="345" alt="Configuring channels with templates and failover order" /></figure>
+          <figure class="video-frame"><video src="assets/case/video/what.mp4?v=3" poster="assets/case/video/what-poster.png?v=2" width="600" height="345" muted loop playsinline preload="auto" aria-label="Configuring channels: pick each channel and its template, in failover order"></video></figure>
           <div class="www__text">
             <span class="hand hand--what" role="img" aria-label="What"></span>
             <h3 class="www__label">B. Configure channels</h3>
@@ -237,7 +239,7 @@
             <h3 class="www__label www__label--nowrap">C. Schedule - AI optimised or manual</h3>
             <p class="cs-p cs-p--lg">Set a manual send time or let AI study when each group of users is most active and send at those times.</p>
           </div>
-          <figure class="video-frame video-frame--when"><img src="assets/case/when-frame.png" width="1800" height="1035" alt="Scheduling: choose a time slot and let AI optimise send time" /></figure>
+          <figure class="video-frame"><video src="assets/case/video/when.mp4?v=2" poster="assets/case/video/when-poster.png?v=2" width="600" height="345" muted loop playsinline preload="auto" aria-label="Scheduling: AI picks send times for each segment, or switch to a manual date and time"></video></figure>
           <span class="rot-line rot-line--when" aria-hidden="true"><span><img src="assets/case/line-when.svg" alt="" /></span></span>
           <a class="bridge-pill" href="#ai-scheduling" data-ai-link>AI scheduling <span aria-hidden="true">↓</span></a>
         </div>
@@ -414,6 +416,6 @@
     <button class="desk-note__close" type="button" aria-label="Dismiss">&times;</button>
   </aside>
 
-  <script src="case-study.js?v=15"></script>
+  <script src="case-study.js?v=16"></script>
 </body>
 </html>

@@ -703,6 +703,38 @@ a { color: inherit; text-decoration: none; }
   transform-origin: left bottom;
 }
 
+/* Clinikally thumbnail: four app screens as phones in the article cover's structure, on the same diagonal wash as the other cards */
+.clk-thumb {
+  --u: calc(100cqw / 600);
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 600 / 334;
+  background: linear-gradient(155deg, #fff 0%, #efe9fb 50%, #c6b3f0 100%);
+  isolation: isolate;
+}
+.clk-thumb img { transform: none !important; transition: none; }
+.clk-thumb__phone {
+  position: absolute;
+  width: calc(var(--u) * 186);
+  aspect-ratio: 380 / 812;
+  border: calc(var(--u) * 5) solid #16141c;
+  border-radius: calc(var(--u) * 28);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 12) calc(var(--u) * 26) calc(var(--u) * -12) rgba(48, 24, 110, .4);
+  transition: transform .6s var(--ease-out);
+}
+.clk-thumb .clk-thumb__phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* Top phones show the end of their screen; the prescription is only the top of its screen, so it keeps its own height */
+.clk-thumb .clk-thumb__phone--tl img, .clk-thumb .clk-thumb__phone--tr img { object-position: bottom; }
+.clk-thumb .clk-thumb__phone--br img { height: auto; }
+.clk-thumb__phone--tl { left: calc(var(--u) * 218); top: calc(var(--u) * -227); }
+.clk-thumb__phone--bl { left: calc(var(--u) * 218); top: calc(var(--u) * 184); }
+.clk-thumb__phone--tr { left: calc(var(--u) * 430); top: calc(var(--u) * -207); }
+.clk-thumb__phone--br { left: calc(var(--u) * 430); top: calc(var(--u) * 200); }
+.case:hover .clk-thumb__phone--tl, .case:hover .clk-thumb__phone--bl { transform: translateY(calc(var(--u) * -6)); }
+.case:hover .clk-thumb__phone--tr, .case:hover .clk-thumb__phone--br { transform: translateY(calc(var(--u) * 6)); }
+
 .case__icon {
   position: absolute;
   bottom: -13.7px;
@@ -721,6 +753,25 @@ a { color: inherit; text-decoration: none; }
 .case__icon img.rot { transform: rotate(-92deg); }
 .case__icon--right { right: -33.7px; }
 .case__icon--left  { left: -9.5px; }
+/* Work list: cards alternate on their own. Odd cards: text left, thumbnail right. Even cards: thumbnail left.
+   The floating icon sits on the thumbnail's side and tilts away from the card. */
+/* Thumbnail edge: the frame clips everything inside it to its rounded corners, and a 1px gray stroke is drawn
+   as the top layer, so artwork that runs to the edge (or scales on hover) can't cover it. Doesn't change the size. */
+.work__list .case__shot { position: relative; overflow: hidden; isolation: isolate; }
+.work__list .case__shot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border: 1px solid #E5E7E8;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.work__list .case:nth-child(even) { flex-direction: row-reverse; }
+.work__list .case:nth-child(even) .case__shot { margin-left: 0; margin-right: auto; }
+.work__list .case:nth-child(odd)  .case__icon { left: auto; right: -33.7px; }
+.work__list .case:nth-child(even) .case__icon { right: auto; left: -33.7px; }
+.work__list .case:nth-child(even):hover .case__icon { transform: rotate(10deg) scale(1.06); }
 .case__icon--blue   { background: #eaf2fb; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.06)); }
 .case__icon--purple { background: #f8f1fb; }
 .case__icon--green  { background: #ecf9f2; }
@@ -1120,6 +1171,11 @@ a { color: inherit; text-decoration: none; }
   transform: rotate(5.35deg);
 }
 .socials img { width: 32px; height: 32px; }
+/* Each social gets a light pink square behind it on hover; the negative margin keeps the card the same size */
+.socials a { display: flex; padding: 5px; margin: -5px; border-radius: 8px; transition: background-color .2s var(--ease-out); }
+.socials a:hover, .socials a:focus-visible { background-color: rgba(245, 160, 213, .1); } /* same pink tint as the Open to work polaroid */
+.socials a:focus-visible { outline: 2px solid #c2afc1; outline-offset: 1px; }
+.about__girl { display: contents; }
 
 .about__star {
   position: absolute;
@@ -1161,16 +1217,14 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Footer ---------- */
 .footer {
   position: relative;
-  max-width: 1440px;
   height: 568px;
-  margin: 0 auto;
+  margin: 0; /* full bleed: runs edge to edge on every page */
   padding: 32px 32px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 100px;
   overflow: hidden;
-  border-radius: 12px;
   background: linear-gradient(to top, #fef5fb, #fff);
 }
 .footer__copy {
@@ -1277,26 +1331,33 @@ a { color: inherit; text-decoration: none; }
     position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
     display: flex; align-items: center; gap: 10px;
     padding: 10px 8px 10px 14px;
-    border: 1px solid #e5e5e5; border-radius: 14px;
-    background: rgba(255, 255, 255, .96);
-    box-shadow: 0 10px 30px -12px rgba(20, 24, 27, .35);
+    border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px;
+    background: rgba(20, 22, 26, .96);
+    box-shadow: 0 12px 32px -10px rgba(20, 24, 27, .55);
     animation: desk-note-in .45s var(--ease-out) .6s both;
   }
-  .desk-note svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--purple); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .desk-note p { flex: 1; font-size: 13px; line-height: 18px; color: var(--text); }
-  .desk-note__close { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f2f2f3; font-size: 20px; line-height: 1; color: var(--gray-2); cursor: pointer; }
+  .desk-note svg { flex: none; width: 22px; height: 22px; fill: none; stroke: #b9a0f5; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .desk-note p { flex: 1; font-size: 13px; line-height: 18px; color: #f4f4f5; }
+  .desk-note__close:hover, .desk-note__close:focus-visible { background: rgba(255, 255, 255, .18); }
+  .desk-note__close { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); font-size: 20px; line-height: 1; color: #fff; cursor: pointer; }
 }
 @keyframes desk-note-in { from { opacity: 0; transform: translateY(16px); } }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1240px) {
-  .case, .case--reverse { flex-direction: column; }
+  .case, .case--reverse, .work__list .case:nth-child(even) { flex-direction: column; }
   .case--reverse .case__text { order: -1; }
   .case__text, .case__shot { width: 100%; height: auto; margin: 0; }
-  .case__icon--right { right: -12px; }
+  .case__icon--right, .work__list .case:nth-child(odd) .case__icon { right: -12px; }
+  .work__list .case:nth-child(even) .case__icon { left: -12px; }
   .about__row { flex-direction: column; align-items: center; gap: 32px; }
   .about__copy { flex: none; width: 100%; }
-  .photo--back, .about__tape, .about__doodle, .socials { display: none; }
+  .photo--back, .about__tape { display: none; }
+  /* The doodle girl and her socials card move under the photo as one piece, in the same arrangement as on desktop:
+     her head peeks up from the card's bottom edge (the negative margin cancels the card padding) */
+  .about__girl { display: block; position: relative; width: 200px; height: 130px; margin: 28px auto -32px; overflow: visible clip; }
+  .about__girl .about__doodle { left: 0; top: 12.05px; }
+  .about__girl .socials { left: 32.19px; top: 0; }
   .footer__big { font-size: 8vw; }
 }
 
@@ -1315,22 +1376,38 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 640px) {
   .nav__link { padding: 8px 10px; font-size: 13px; }
-  /* Hero: polaroid + sticky note above the name, toolkit + developer card below, each pair side by side */
-  .hero { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px; row-gap: 32px; padding-bottom: 48px; }
-  .polaroid { order: 1; zoom: .66; }
-  .sticky { order: 2; zoom: .72; }
+  /* Hero: the polaroid and toolkit as a pair, the name and tagline, then the developer card on its own,
+     with generous space between each, over the same faded grid as desktop */
+  .hero { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 32px; row-gap: 44px; padding: 96px 16px 72px; isolation: isolate; } /* top room clears the desktop note */
+  .hero__grid {
+    display: block; z-index: -1;
+    left: 0; right: 0; top: 0; bottom: 0; width: auto; height: auto;
+    background-size: 40px 40px; background-position: center 8px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 45%, #000 45%, transparent 100%);
+            mask-image: radial-gradient(ellipse 85% 70% at 50% 45%, #000 45%, transparent 100%);
+  }
+  .hero__pair { display: contents; }
+  .sticky { display: none; } /* no room for it in the top row; Helo.ai is on the work cards */
+  .polaroid { order: 1; zoom: .62; }
+  .toolkit { order: 2; zoom: .5; }
   .hero__name { order: 3; width: 100%; display: flex; justify-content: center; }
-  .hero__tagline { order: 4; width: 100%; font-size: 18px; text-align: center; }
-  .hero__pair { display: flex; order: 5; align-items: center; justify-content: center; gap: 4px; width: 100%; }
-  .toolkit { zoom: .62; }
-  .dev-card { zoom: .55; }
+  .hero__tagline { order: 4; width: 100%; font-size: 18px; text-align: center; margin-top: -28px; } /* 16px under the name, not the 44px row gap */
+  .dev-card { order: 5; zoom: 1; margin-top: 24px; } /* its badge and tilt reach above its box */
+  /* Work cards lead with the thumbnail, then the title, summary, tags and button */
+  .case__shot { order: -1; }
+  .case--reverse .case__text { order: 0; }
   .work__list { margin-top: 48px; gap: 56px; }
   .case { padding: 16px; gap: 20px; border-radius: 20px; }
   .case__text h3 { font-size: 26px; line-height: 32px; }
   .case__icon { width: 64px; height: 64px; }
+  /* The text (and its button) now sits at the bottom of each card, so the icons hang off the top corners instead,
+     still alternating right and left */
+  .case__icon, .work__list .case:nth-child(odd) .case__icon { top: -22px; bottom: auto; left: auto; right: -10px; }
+  .work__list .case:nth-child(even) .case__icon { top: -22px; bottom: auto; right: auto; left: -10px; }
   .case__icon img { width: 30px; height: 30px; }
   .about { padding: 72px 0; }
   .about__card { padding: 20px; }
+  .about__girl { margin-bottom: -20px; }
   .about__copy h3 { font-size: 26px; line-height: 32px; }
   .about__copy p { font-size: 16px; line-height: 26px; }
   .footer__copy { width: 100%; }
@@ -1390,6 +1467,13 @@ a { color: inherit; text-decoration: none; }
 }
 .case:hover .seg-thumb__window { transform: translate(calc(var(--u) * 4), calc(var(--u) * -3)); }
 .case:hover .seg-thumb__note { rotate: -1deg; }
+/* On a left-side work card the scene is mirrored: the query builder is anchored to the left edge (it runs off it)
+   and the sticky note sits on the right, so the open green space falls on the outer right edge of the card. */
+.work__list .case:nth-child(even) .seg-thumb__window { left: auto; right: calc(var(--u) * 150); }
+.work__list .case:nth-child(even) .seg-thumb__note { left: auto; right: calc(var(--u) * 26); rotate: 4deg; }
+.work__list .case:nth-child(even) .seg-thumb { background: linear-gradient(205deg, #fff 0%, #e4f6ec 50%, #a9e2c0 100%); }
+.work__list .case:nth-child(even):hover .seg-thumb__window { transform: translate(calc(var(--u) * -4), calc(var(--u) * -3)); }
+.work__list .case:nth-child(even):hover .seg-thumb__note { rotate: 1deg; }
 
 /* Footer wordmark sits flush on the bottom edge: no space under the letters */
 .footer__big { align-items: flex-end; line-height: .74; }
